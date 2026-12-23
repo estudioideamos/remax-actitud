@@ -1,5 +1,11 @@
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.nav');
+const header = menuButton.closest('.header');
+const menuBackdrop = document.createElement('div');
+menuBackdrop.className = 'menu-backdrop';
+menuBackdrop.hidden = true;
+menuBackdrop.setAttribute('aria-hidden', 'true');
+header.prepend(menuBackdrop);
 const mobile = window.matchMedia('(max-width: 900px)');
 const compactFooter = window.matchMedia('(max-width: 680px)');
 const footerGroups = document.querySelectorAll('.footer-group');
@@ -15,6 +21,7 @@ function setMenuOpen(open) {
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   navigation.hidden = mobile.matches && !open;
+  menuBackdrop.hidden = !open;
 }
 
 function updateNavigation() {
@@ -26,6 +33,13 @@ updateNavigation();
 mobile.addEventListener('change', updateNavigation);
 menuButton.addEventListener('click', () => {
   setMenuOpen(menuButton.getAttribute('aria-expanded') === 'false');
+});
+menuBackdrop.addEventListener('click', () => {
+  setMenuOpen(false);
+  menuButton.focus({ preventScroll: true });
+});
+header.addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenuOpen(false);
 });
 navigation.addEventListener('click', (event) => {
   const link = event.target.closest('a');
@@ -48,18 +62,6 @@ document.addEventListener('keydown', (event) => {
 });
 
 const whatsappFloat = document.querySelector('.whatsapp-float');
-const dockSections = document.querySelectorAll('.service-list, .contact-page-message, .career-process');
-if (dockSections.length) {
-  const visibleSections = new Set();
-  const sectionVisibility = new IntersectionObserver((entries) => {
-    entries.forEach(({ target, isIntersecting }) => {
-      if (isIntersecting) visibleSections.add(target);
-      else visibleSections.delete(target);
-    });
-    whatsappFloat.classList.toggle('whatsapp-float--docked', visibleSections.size > 0);
-  });
-  dockSections.forEach((section) => sectionVisibility.observe(section));
-}
 
 const marquees = document.querySelectorAll('[data-marquee]');
 if (marquees.length) {
