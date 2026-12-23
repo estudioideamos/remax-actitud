@@ -48,12 +48,17 @@ document.addEventListener('keydown', (event) => {
 });
 
 const whatsappFloat = document.querySelector('.whatsapp-float');
-const dockSection = document.querySelector('.service-list, .contact-page-message, .career-process');
-if (dockSection) {
-  const sectionVisibility = new IntersectionObserver(([entry]) => {
-    whatsappFloat.classList.toggle('whatsapp-float--docked', entry.isIntersecting);
+const dockSections = document.querySelectorAll('.service-list, .contact-page-message, .career-process');
+if (dockSections.length) {
+  const visibleSections = new Set();
+  const sectionVisibility = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) visibleSections.add(target);
+      else visibleSections.delete(target);
+    });
+    whatsappFloat.classList.toggle('whatsapp-float--docked', visibleSections.size > 0);
   });
-  sectionVisibility.observe(dockSection);
+  dockSections.forEach((section) => sectionVisibility.observe(section));
 }
 
 function setUpContactForm(form) {
