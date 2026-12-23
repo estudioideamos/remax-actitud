@@ -8,8 +8,8 @@
   <title>REMAX Actitud | Servicios inmobiliarios en Zona Sur y CABA</title>
   <link rel="icon" type="image/png" href="assets/globo.png">
   <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=30">
-  <script src="main.js?v=10" defer></script>
+  <link rel="stylesheet" href="styles.css?v=31">
+  <script src="main.js?v=11" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -34,7 +34,7 @@
     <img class="whatsapp-mark" src="assets/whatsapp-blanco.png" alt="" width="24" height="24">
   </a>
   <main id="contenido">
-    <section class="hero" aria-labelledby="titulo">
+    <section class="hero home-hero" aria-labelledby="titulo">
       <figure class="hero-figure">
         <picture>
           <source media="(max-width: 680px)" srcset="assets/casa-editorial-movil.webp" width="720" height="900">
@@ -53,6 +53,19 @@
         </div>
       </div>
     </section>
+
+    <div class="marquee" data-marquee="zonas de atención">
+      <div class="marquee-window">
+        <div class="marquee-track">
+          <ul class="marquee-list" role="list" aria-label="Zonas de atención">
+            <li>Zona Sur</li>
+            <li>Lomas de Zamora</li>
+            <li>CABA</li>
+          </ul>
+        </div>
+      </div>
+      <button class="marquee-toggle" type="button" aria-label="Pausar cinta de zonas de atención" hidden></button>
+    </div>
 
     <section class="section shell services" id="servicios" aria-labelledby="titulo-servicios">
       <div class="section-intro">
@@ -119,6 +132,20 @@
         </picture>
       </figure>
     </section>
+
+    <div class="marquee marquee-dark" data-marquee="servicios">
+      <div class="marquee-window">
+        <div class="marquee-track">
+          <ul class="marquee-list" role="list" aria-label="Servicios">
+            <li>Comprar</li>
+            <li>Vender</li>
+            <li>Alquilar</li>
+            <li>Tasaciones</li>
+          </ul>
+        </div>
+      </div>
+      <button class="marquee-toggle" type="button" aria-label="Pausar cinta de servicios" hidden></button>
+    </div>
 
     <section class="contact" id="contacto" aria-labelledby="titulo-contacto">
       <div class="shell contact-grid">

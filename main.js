@@ -61,6 +61,33 @@ if (dockSections.length) {
   dockSections.forEach((section) => sectionVisibility.observe(section));
 }
 
+const marquees = document.querySelectorAll('[data-marquee]');
+if (marquees.length) {
+  const marqueeVisibility = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      target.toggleAttribute('data-in-view', isIntersecting);
+    });
+  });
+
+  marquees.forEach((marquee) => {
+    const list = marquee.querySelector('.marquee-list');
+    const toggle = marquee.querySelector('.marquee-toggle');
+    const repeat = list.cloneNode(true);
+    repeat.setAttribute('aria-hidden', 'true');
+    repeat.removeAttribute('aria-label');
+    repeat.classList.add('marquee-repeat');
+    list.after(repeat);
+    toggle.hidden = false;
+    marquee.setAttribute('data-motion', '');
+    toggle.addEventListener('click', () => {
+      const paused = marquee.toggleAttribute('data-paused');
+      const action = paused ? 'Reanudar' : 'Pausar';
+      toggle.setAttribute('aria-label', `${action} cinta de ${marquee.dataset.marquee}`);
+    });
+    marqueeVisibility.observe(marquee);
+  });
+}
+
 function setUpContactForm(form) {
   const topic = form.elements.tema;
   const contactLink = document.querySelector('.contact-primary');
