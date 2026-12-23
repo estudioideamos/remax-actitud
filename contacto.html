@@ -2,6 +2,8 @@
 <html lang="es-AR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Contactá a REMAX Actitud por WhatsApp o correo. Encontrá el formulario, el mapa y la dirección de la oficina en Loria 576, Lomas de Zamora.">
   <meta name="theme-color" content="#f7f5ee">
@@ -47,8 +49,8 @@
   </script>
   <link rel="icon" type="image/png" href="assets/globo.png">
   <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=34">
-  <script src="main.js?v=13" defer></script>
+  <link rel="stylesheet" href="styles.css?v=35">
+  <script src="main.js?v=14" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -71,9 +73,12 @@
   <main id="contenido">
     <section class="detail-hero detail-hero-photo contact-page-hero" aria-labelledby="titulo">
       <figure class="hero-figure">
-        <img class="hero-photo" src="assets/portada-contacto.webp"
-             srcset="assets/portada-contacto-movil.webp 840w, assets/portada-contacto.webp 1536w"
-             sizes="100vw" alt="" width="1536" height="1024" fetchpriority="high">
+        <picture>
+          <source type="image/avif" srcset="assets/portada-contacto-movil.avif 840w, assets/portada-contacto.avif 1536w" sizes="100vw">
+          <img class="hero-photo" src="assets/portada-contacto.webp"
+               srcset="assets/portada-contacto-movil.webp 840w, assets/portada-contacto.webp 1536w"
+               sizes="100vw" alt="" width="1536" height="1024" fetchpriority="high">
+        </picture>
       </figure>
       <div class="shell detail-hero-layout">
         <div class="detail-intro">
@@ -92,6 +97,7 @@
       <section class="contact-page-message" id="consulta" aria-labelledby="formulario-titulo">
         <h2 id="formulario-titulo">Prepará tu consulta</h2>
         <form class="contact-form contact-page-form" hidden>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
           <div class="contact-form-row">
             <div>
               <label for="nombre">Tu nombre</label>
@@ -157,7 +163,7 @@
         <a class="button button-blue" href="https://www.google.com/maps?cid=2820389112921853780" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
       </div>
       <figure class="zones-map">
-        <img src="assets/mapa-oficina.webp" alt="Mapa de Lomas de Zamora con la oficina REMAX Actitud señalada en Loria 576" width="960" height="600" loading="lazy">
+        <img src="assets/mapa-oficina.webp" alt="Mapa de Lomas de Zamora con la oficina REMAX Actitud señalada en Loria 576" width="960" height="600" loading="lazy" decoding="async">
         <figcaption><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© Colaboradores de OpenStreetMap</a></figcaption>
       </figure>
     </section>
@@ -167,10 +173,10 @@
       <div class="footer-main">
         <div class="footer-identity">
           <a class="brand" href="./" aria-label="REMAX Actitud, volver al inicio">
-            <img src="assets/remax-actitud-claro.png" alt="REMAX Actitud" width="964" height="115" loading="lazy">
+            <img src="assets/remax-actitud-claro.png" alt="REMAX Actitud" width="964" height="115" loading="lazy" decoding="async">
           </a>
           <p>Servicios inmobiliarios en Zona Sur y CABA</p>
-          <a class="footer-social" href="https://www.instagram.com/remax_actitud/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de REMAX Actitud"><img src="assets/instagram-blanco.png" alt="" width="24" height="24" loading="lazy"></a>
+          <a class="footer-social" href="https://www.instagram.com/remax_actitud/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de REMAX Actitud"><img src="assets/instagram-blanco.png" alt="" width="24" height="24" loading="lazy" decoding="async"></a>
         </div>
         <nav class="footer-column" aria-label="Navegación del pie de página">
           <h2>Explorá</h2>
@@ -222,7 +228,7 @@
         <p class="copyright">© REMAX Actitud. Todos los derechos reservados.</p>
         <a class="footer-credit" href="https://ideamos.com.ar/" target="_blank" rel="noopener noreferrer">
           <span>Este espacio digital lo construyó</span>
-          <img src="assets/ideamos-claro.webp" alt="Ideamos" width="870" height="213" loading="lazy">
+          <img src="assets/ideamos-claro.webp" alt="Ideamos" width="870" height="213" loading="lazy" decoding="async">
         </a>
       </div>
     </div>

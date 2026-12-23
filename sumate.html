@@ -2,6 +2,8 @@
 <html lang="es-AR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Conocé cómo postularte al equipo de REMAX Actitud en Lomas de Zamora y consultá por oportunidades, capacitación y herramientas de trabajo.">
   <meta name="theme-color" content="#f7f5ee">
@@ -47,8 +49,8 @@
   </script>
   <link rel="icon" type="image/png" href="assets/globo.png">
   <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=34">
-  <script src="main.js?v=13" defer></script>
+  <link rel="stylesheet" href="styles.css?v=35">
+  <script src="main.js?v=14" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -72,7 +74,9 @@
     <section class="hero career-hero" aria-labelledby="titulo">
       <figure class="hero-figure">
         <picture>
+          <source media="(max-width: 680px)" type="image/avif" srcset="assets/carrera-editorial-movil.avif" width="640" height="800">
           <source media="(max-width: 680px)" srcset="assets/carrera-editorial-movil.webp" width="640" height="800">
+          <source type="image/avif" srcset="assets/carrera-editorial.avif" width="1536" height="1024">
           <img class="hero-photo" src="assets/carrera-editorial.webp" alt="" width="1536" height="1024" fetchpriority="high">
         </picture>
       </figure>
@@ -122,11 +126,17 @@
       </div>
       <div class="office-gallery-grid">
         <figure>
-          <img src="assets/oficina-sala-reuniones.webp" alt="Mesa de vidrio con cuatro sillas junto a la ventana" width="1280" height="960" loading="lazy">
+          <picture>
+            <source type="image/avif" srcset="assets/oficina-sala-reuniones.avif" width="1280" height="960">
+            <img src="assets/oficina-sala-reuniones.webp" alt="Mesa de vidrio con cuatro sillas junto a la ventana" width="1280" height="960" loading="lazy" decoding="async">
+          </picture>
           <figcaption>Sala de reuniones</figcaption>
         </figure>
         <figure>
-          <img src="assets/oficina-espacio-trabajo.webp" alt="Escritorio con sillas y una división vidriada" width="1280" height="960" loading="lazy">
+          <picture>
+            <source type="image/avif" srcset="assets/oficina-espacio-trabajo.avif" width="1280" height="960">
+            <img src="assets/oficina-espacio-trabajo.webp" alt="Escritorio con sillas y una división vidriada" width="1280" height="960" loading="lazy" decoding="async">
+          </picture>
           <figcaption>Espacio de trabajo</figcaption>
         </figure>
       </div>
@@ -135,8 +145,10 @@
     <section class="career-contact" aria-labelledby="siguiente-paso">
       <figure class="career-office-photo">
         <picture>
+          <source media="(max-width: 680px)" type="image/avif" srcset="assets/oficina-fachada-movil.avif">
           <source media="(max-width: 680px)" srcset="assets/oficina-fachada-movil.webp">
-          <img src="assets/oficina-fachada.webp" alt="Fachada de REMAX Actitud en Loria 576, Lomas de Zamora" width="1440" height="720" loading="lazy">
+          <source type="image/avif" srcset="assets/oficina-fachada.avif" width="1440" height="720">
+          <img src="assets/oficina-fachada.webp" alt="Fachada de REMAX Actitud en Loria 576, Lomas de Zamora" width="1440" height="720" loading="lazy" decoding="async">
         </picture>
       </figure>
       <div class="career-contact-content">
@@ -160,10 +172,10 @@
       <div class="footer-main">
         <div class="footer-identity">
           <a class="brand" href="./" aria-label="REMAX Actitud, volver al inicio">
-            <img src="assets/remax-actitud-claro.png" alt="REMAX Actitud" width="964" height="115" loading="lazy">
+            <img src="assets/remax-actitud-claro.png" alt="REMAX Actitud" width="964" height="115" loading="lazy" decoding="async">
           </a>
           <p>Servicios inmobiliarios en Zona Sur y CABA</p>
-          <a class="footer-social" href="https://www.instagram.com/remax_actitud/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de REMAX Actitud"><img src="assets/instagram-blanco.png" alt="" width="24" height="24" loading="lazy"></a>
+          <a class="footer-social" href="https://www.instagram.com/remax_actitud/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de REMAX Actitud"><img src="assets/instagram-blanco.png" alt="" width="24" height="24" loading="lazy" decoding="async"></a>
         </div>
         <nav class="footer-column" aria-label="Navegación del pie de página">
           <h2>Explorá</h2>
@@ -215,7 +227,7 @@
         <p class="copyright">© REMAX Actitud. Todos los derechos reservados.</p>
         <a class="footer-credit" href="https://ideamos.com.ar/" target="_blank" rel="noopener noreferrer">
           <span>Este espacio digital lo construyó</span>
-          <img src="assets/ideamos-claro.webp" alt="Ideamos" width="870" height="213" loading="lazy">
+          <img src="assets/ideamos-claro.webp" alt="Ideamos" width="870" height="213" loading="lazy" decoding="async">
         </a>
       </div>
     </div>

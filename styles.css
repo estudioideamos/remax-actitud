@@ -91,6 +91,7 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .button { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; min-height: 50px; border: 1px solid transparent; font-size: .83rem; font-weight: 750; line-height: 1.25; transition: background-color .18s, color .18s; }
 .button-blue { background: var(--blue); color: var(--white); }
 .button-blue:hover { background: var(--navy); }
+.button:disabled { opacity: .72; cursor: default; }
 .button-light { background: var(--cream); color: var(--navy); }
 .button-light:hover { background: var(--blue); color: var(--white); }
 .text-link { display: inline-flex; align-items: center; color: var(--blue-text); border-bottom: 1px solid currentColor; padding-bottom: 3px; font-size: .87rem; font-weight: 750; }
