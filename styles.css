@@ -1162,6 +1162,15 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .sale-office .text-link, .service-next .detail-actions .text-link { color: var(--blue-text); }
 .service-next #consulta-whatsapp { font-size: .85rem; }
 
+.sale-page .service-guide-photo { overflow: hidden; }
+.sale-page .service-guide-photo img { object-position: 52% 72%; transform: scale(1.1); }
+.sale-close { background: linear-gradient(145deg, #fffdf7, #f0ebdf); }
+.sale-close .sale-office { padding-bottom: clamp(25px, 4vw, 60px); }
+.sale-close .service-next { background: transparent; border: 0; }
+.sale-close .service-next-inner { border-top: 1px solid var(--line); }
+.sale-page :is(.service-guide-list p, .service-question p, .sale-office-address, .sale-brokers span, .service-next p) { color: #393a32; }
+.sale-close .sale-brokers span, .sale-close #consulta-whatsapp { font-size: .9rem; }
+
 .service-faq { background: #efebe0; }
 .service-questions { border-block: 1px solid var(--line); }
 .service-question + .service-question { border-top: 1px solid var(--line); }
@@ -1224,6 +1233,23 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   letter-spacing: -.055em;
 }
 .service-catalog-page .service p { color: var(--muted); font-size: .94rem; }
+
+@media (max-width: 900px) {
+  .sale-page .service-guide > div { padding-inline-end: 0; }
+  .sale-page .service-guide-photo {
+    position: relative;
+    inset: auto;
+    width: calc(100% + 2 * var(--gutter));
+    max-width: none;
+    margin: 12px calc(-1 * var(--gutter)) 3px;
+    aspect-ratio: 16 / 9;
+  }
+  .sale-page :is(.service-faq-inner, .sale-office, .service-next-inner) { grid-template-columns: minmax(0, 1fr); }
+  .sale-close .sale-office-photo img { min-height: 0; aspect-ratio: 16 / 9; }
+  .sale-close .service-next-inner { gap: 16px; }
+  .sale-close .service-next .detail-actions { display: grid; gap: 4px; }
+  .sale-close .service-next .detail-actions .text-link { justify-self: start; }
+}
 
 @media (max-width: 760px) {
   .service-faq-inner { grid-template-columns: minmax(0, 1fr); }
