@@ -22,9 +22,13 @@ navigation.addEventListener('click', (event) => {
   const link = event.target.closest('a');
   if (mobile.matches && link) {
     setMenuOpen(false);
-    const section = document.querySelector(link.hash);
-    section.setAttribute('tabindex', '-1');
-    section.focus({ preventScroll: true });
+    if (link.origin === window.location.origin && link.pathname === window.location.pathname) {
+      const section = document.getElementById(link.hash.slice(1));
+      if (section) {
+        section.setAttribute('tabindex', '-1');
+        section.focus({ preventScroll: true });
+      }
+    }
   }
 });
 document.addEventListener('keydown', (event) => {
@@ -36,37 +40,54 @@ document.addEventListener('keydown', (event) => {
 
 const whatsappFloat = document.querySelector('.whatsapp-float');
 const serviceList = document.querySelector('.service-list');
-const serviceVisibility = new IntersectionObserver(([entry]) => {
-  whatsappFloat.classList.toggle('whatsapp-float--docked', entry.isIntersecting);
-});
-serviceVisibility.observe(serviceList);
-
-const contactForm = document.querySelector('.contact-form');
-const topic = document.querySelector('#tema');
-const whatsappUrl = document.querySelector('.contact-primary').href;
-
-contactForm.hidden = false;
-document.querySelectorAll('[data-topic]').forEach((link) => {
-  link.addEventListener('click', () => {
-    topic.value = link.dataset.topic;
+if (serviceList) {
+  const serviceVisibility = new IntersectionObserver(([entry]) => {
+    whatsappFloat.classList.toggle('whatsapp-float--docked', entry.isIntersecting);
   });
-});
+  serviceVisibility.observe(serviceList);
+}
 
-contactForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const fields = new FormData(contactForm);
-  const name = fields.get('nombre').trim();
-  const message = fields.get('mensaje').trim();
-  const requiredFields = [[contactForm.elements.nombre, name], [contactForm.elements.mensaje, message]];
-  for (const [field, value] of requiredFields) {
-    if (!value) {
-      field.value = '';
-      field.reportValidity();
-      return;
-    }
+function setUpContactForm(form) {
+  const topic = form.elements.tema;
+  const contactLink = document.querySelector('.contact-primary');
+  const whatsappUrl = contactLink.href;
+  const requestedTopic = new URLSearchParams(window.location.search).get('consulta');
+
+  function updateWhatsAppLinks() {
+    const url = new URL(whatsappUrl);
+    const message = topic.selectedOptions[0].dataset.message;
+    if (message) url.searchParams.set('text', message);
+    contactLink.href = url.href;
+    whatsappFloat.href = url.href;
   }
 
-  const url = new URL(whatsappUrl);
-  url.searchParams.set('text', `Hola, soy ${name}.\nMotivo: ${fields.get('tema')}.\n\n${message}`);
-  window.open(url, '_blank', 'noopener,noreferrer');
-});
+  if (Array.from(topic.options).some((option) => option.value === requestedTopic)) {
+    topic.value = requestedTopic;
+    updateWhatsAppLinks();
+  }
+  topic.addEventListener('change', updateWhatsAppLinks);
+  form.hidden = false;
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = new FormData(form);
+    const name = fields.get('nombre').trim();
+    const message = fields.get('mensaje').trim();
+    const requiredFields = [[form.elements.nombre, name], [form.elements.mensaje, message]];
+    for (const [field, value] of requiredFields) {
+      if (!value) {
+        field.value = '';
+        field.reportValidity();
+        return;
+      }
+    }
+
+    const url = new URL(whatsappUrl);
+    const motive = topic.selectedOptions[0].text;
+    url.searchParams.set('text', `Hola, soy ${name}.\nMotivo: ${motive}.\n\n${message}`);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+}
+
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) setUpContactForm(contactForm);
