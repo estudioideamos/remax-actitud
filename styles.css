@@ -539,6 +539,8 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .footer-disclosure p { max-width: 105ch; padding-bottom: 16px; }
 .footer-disclosure p, .copyright { color: var(--footer-muted); font-size: .75rem; line-height: 1.65; }
 .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; margin-top: 14px; }
+.footer-credit { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px 9px; min-height: 44px; color: var(--footer-muted); font-size: .75rem; line-height: 1.35; }
+.footer-credit img { flex: none; width: 82px; height: auto; }
 .footer-toplink { min-height: 32px; font-size: .77rem; font-weight: 670; }
 .footer-toplink .direction-mark { transform: rotate(-45deg); }
 
