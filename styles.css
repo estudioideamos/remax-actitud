@@ -114,7 +114,7 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 46px); color: var(--navy); font-size: .815rem; font-weight: 680; }
 .nav > a:hover, .nav > a[aria-current="page"], .footer a:hover { text-decoration: underline; text-underline-offset: .3em; }
 .nav-contact { display: inline-flex; gap: 13px; align-items: center; color: var(--navy); font-weight: 760; border: 1px solid var(--navy); padding: 9px 15px; transition: background-color .18s, color .18s; }
-.nav a.nav-contact:hover { text-decoration: none; background: var(--navy); color: var(--white); }
+.nav a.nav-contact:hover, .nav a.nav-contact[aria-current="page"] { text-decoration: none; background: var(--navy); color: var(--white); }
 .menu-toggle { border: 1px solid var(--line); background: transparent; color: var(--navy); width: 44px; height: 44px; display: grid; place-items: center; }
 
 .button { display: inline-flex; align-items: center; justify-content: space-between; gap: clamp(12px, 2.1vw, 32px); padding: 12px 19px; min-height: 50px; border: 1px solid transparent; font-size: .83rem; font-weight: 750; line-height: 1.25; transition: background-color .18s, color .18s; }
@@ -309,6 +309,25 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .contact-form textarea { resize: vertical; min-height: 72px; line-height: 1.46; }
 .contact-form .button { justify-self: start; min-height: 46px; }
 .form-note { margin-top: -3px; font-size: .74rem; color: var(--muted); }
+
+.contact-page-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px 28px;
+  padding-block: clamp(32px, 5.3vw, 82px);
+}
+.contact-page-intro h1 { margin-top: 13px; font-size: clamp(3rem, 7vw, 6.8rem); font-weight: 790; letter-spacing: -.08em; line-height: .98; }
+.contact-page-intro p:not(.eyebrow) { max-width: 51ch; margin-top: 12px; color: #e4eafb; font-size: clamp(.94rem, 1.3vw, 1.12rem); }
+.contact-page-intro .detail-actions { margin: 0; }
+.contact-page-layout { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); align-items: start; gap: clamp(28px, 5.8vw, 86px); padding-block: clamp(34px, 5.4vw, 80px); }
+.contact-page-layout h2 { margin-bottom: 15px; font-size: clamp(1.8rem, 3.2vw, 3rem); letter-spacing: -.06em; }
+.contact-page-form { grid-area: auto; }
+.contact-optional { color: var(--muted); font-weight: 500; }
+.contact-page-channels .contact-primary { max-width: none; margin: 0 0 13px; }
+.contact-page-office { overflow: hidden; margin-top: 17px; border: 1px solid var(--line); border-radius: 4px; background: #fffdf7; }
+.contact-page-office h3 { font-size: 1rem; line-height: 1.2; }
 
 .detail-hero {
   background: radial-gradient(ellipse at 77% 45%, #243e76, #000e35 68%);
@@ -570,6 +589,7 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   .careers-layout { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "form" "details"; gap: 20px; }
   .contact-form .button { justify-self: stretch; }
+  .contact-page-layout { grid-template-columns: 1fr; }
   .whatsapp-float { width: 50px; height: 50px; }
   .hero-layout { min-height: clamp(430px, 67svh - var(--header-height), 555px); }
   .hero-content { padding-block: 46px 40px; }

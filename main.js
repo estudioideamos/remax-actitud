@@ -93,7 +93,9 @@ function setUpContactForm(form) {
 
     const url = new URL(whatsappUrl);
     const motive = topic.selectedOptions[0].text;
-    url.searchParams.set('text', `Hola, soy ${name}.\nMotivo: ${motive}.\n\n${message}`);
+    const email = fields.get('email')?.trim();
+    const replyTo = email ? `\nCorreo: ${email}` : '';
+    url.searchParams.set('text', `Hola, soy ${name}.\nMotivo: ${motive}.${replyTo}\n\n${message}`);
     window.open(url, '_blank', 'noopener,noreferrer');
   });
 }
