@@ -477,8 +477,10 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .footer-identity .brand { padding-block: 5px; }
 .footer-identity .brand img { width: clamp(178px, 19vw, 256px); }
 .footer-identity p { max-width: 29ch; margin-top: 9px; color: var(--footer-muted); font-size: .86rem; }
-.footer-social, .footer-toplink { display: inline-flex; align-items: center; gap: 6px; }
-.footer-social { margin-top: 12px; font-size: .83rem; font-weight: 670; }
+.footer-toplink { display: inline-flex; align-items: center; gap: 6px; }
+.footer-social { display: inline-grid; width: 44px; height: 44px; margin-top: 8px; place-items: center; border-radius: 50%; }
+.footer-social:hover { background: #ffffff14; }
+.footer-social img { width: 24px; height: 24px; }
 .footer-column h2, .footer-credentials h2 {
   color: var(--cream);
   font-size: .73rem;
