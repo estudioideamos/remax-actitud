@@ -1074,43 +1074,8 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
 
-.service-editorial-hero .hero-figure::after {
-  background: linear-gradient(90deg, #07152c35, transparent 78%);
-}
-.service-editorial-hero .hero-photo {
-  object-position: center 53%;
-}
-.service-editorial-hero .detail-hero-layout {
-  position: relative;
-  display: flex;
-  align-items: end;
-  min-height: clamp(530px, 80svh, 740px);
-  padding-block: clamp(40px, 6vw, 77px);
-}
-.service-editorial-hero .detail-intro {
-  width: min(100%, 610px);
-  padding: clamp(23px, 4vw, 53px);
-  border: 1px solid #fff7;
-  border-radius: 4px;
-  background: linear-gradient(142deg, #fffdf7, #f2eee3);
-  color: var(--navy);
-  box-shadow: 0 19px 48px #000e353d;
-}
-.service-editorial-hero .detail-intro h1 {
-  max-width: 13ch;
-  font-size: clamp(2.6rem, 5.1vw, 5.65rem);
-  letter-spacing: -.078em;
-  text-wrap: initial;
-}
-.service-editorial-hero .detail-description {
-  max-width: 43ch;
-  margin-top: 15px;
-  color: var(--muted);
-}
-.service-editorial-hero .detail-intro :focus-visible { outline-color: var(--blue); }
-.service-editorial-hero .detail-actions .text-link { color: var(--blue-text); }
-.service-editorial-hero .detail-actions .text-link:hover { color: var(--navy); }
-.service-editorial-hero .detail-actions .button, .service-consult .button { border-radius: 4px; }
+.service-page-hero .detail-hero-layout { min-height: clamp(470px, 78svh, 720px); }
+.service-page-hero .detail-actions .button, .service-consult .button { border-radius: 4px; }
 
 .service-guide, .service-faq-inner { padding-block: clamp(44px, 7.3vw, 108px); }
 .service-guide, .service-faq-inner {
@@ -1183,8 +1148,8 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .service-consult {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: radial-gradient(ellipse at 85% 5%, #223d6e, transparent 70%), #071537;
-  color: var(--cream);
+  background: linear-gradient(130deg, #fffdf7, #f0ebdf);
+  color: var(--navy);
 }
 .service-consult-inner {
   grid-area: 1 / 2;
@@ -1195,7 +1160,7 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .service-consult-photo { position: relative; grid-area: 1 / 1; min-height: 100%; background: #51473a; }
 .service-consult-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% center; }
 .service-consult h2 { color: inherit; text-wrap: initial; }
-.service-consult p { max-width: 43ch; margin-top: 14px; color: #dce6f8; }
+.service-consult p { max-width: 43ch; margin-top: 14px; color: var(--muted); }
 .service-consult-options { min-width: 0; }
 .service-consult-options .detail-actions { margin-top: 22px; }
 .service-consult-related {
@@ -1204,12 +1169,11 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   gap: 4px 19px;
   margin: 17px 0 0;
   padding: 11px 0 0;
-  border-top: 1px solid #b9c7e34a;
+  border-top: 1px solid var(--line);
   list-style: none;
 }
-.service-consult-related .text-link { color: #dce6f8; }
-.service-consult-related .text-link:hover { color: var(--white); }
-.service-consult :focus-visible { outline-color: var(--white); }
+.service-consult .text-link { color: var(--blue-text); }
+.service-consult .text-link:hover { color: var(--navy); }
 
 .service-catalog-page .services-catalog { gap: clamp(16px, 2.4vw, 37px); }
 .service-catalog-page .service {
@@ -1250,12 +1214,6 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 }
 
 @media (max-width: 680px) {
-  .service-editorial-hero { background: var(--cream); }
-  .service-editorial-hero .hero-figure { position: relative; z-index: 0; height: clamp(228px, 61vw, 375px); }
-  .service-editorial-hero .hero-figure::after { background: linear-gradient(0deg, #07152c35, transparent 65%); }
-  .service-editorial-hero .detail-hero-layout { min-height: 0; margin-top: -37px; padding-block: 0 10px; }
-  .service-editorial-hero .detail-intro { padding: clamp(18px, 5.6vw, 31px); box-shadow: 0 12px 27px #000e3520; }
-  .service-editorial-hero .detail-intro h1 { font-size: clamp(2.3rem, 8.8vw, 3.7rem); }
-  .service-editorial-hero .detail-actions { margin-top: 15px; gap: 4px 15px; }
+  .service-page-hero .detail-hero-layout { min-height: clamp(420px, 70svh, 585px); }
   .service-catalog-page .services-catalog-photo { aspect-ratio: 16 / 9; }
 }
