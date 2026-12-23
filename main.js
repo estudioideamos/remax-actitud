@@ -5,7 +5,6 @@ const mobile = window.matchMedia('(max-width: 900px)');
 function setMenuOpen(open) {
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-  menuButton.querySelector('.icon').textContent = open ? 'close' : 'menu';
   navigation.hidden = mobile.matches && !open;
 }
 

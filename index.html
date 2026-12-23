@@ -8,8 +8,8 @@
   <title>REMAX Actitud | Servicios inmobiliarios en Lomas de Zamora</title>
   <link rel="icon" type="image/png" href="assets/globo.png">
   <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="main.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -19,13 +19,13 @@
         <img src="assets/remax-actitud.png" alt="REMAX Actitud" width="970" height="115">
       </a>
       <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion" hidden>
-        <span class="icon" aria-hidden="true">menu</span>
+        <span class="menu-mark" aria-hidden="true"></span>
       </button>
       <nav class="nav" id="navegacion" aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
         <a href="#quienes">Quiénes somos</a>
         <a href="#sumate">Sumate al equipo</a>
-        <a class="nav-contact" href="#contacto">Contactanos <span class="icon" aria-hidden="true">arrow_outward</span></a>
+        <a class="nav-contact" href="#contacto">Contactanos <span class="direction-mark" aria-hidden="true"></span></a>
       </nav>
     </div>
   </header>
@@ -33,7 +33,6 @@
     <section class="hero" aria-labelledby="titulo">
       <figure class="hero-figure">
         <img class="hero-photo" src="assets/casa-editorial.webp" alt="Casa contemporánea de hormigón y madera rodeada de vegetación" fetchpriority="high" width="1448" height="1086">
-        <figcaption>Imagen ilustrativa</figcaption>
       </figure>
       <div class="shell hero-layout">
         <div class="hero-content">
@@ -41,8 +40,8 @@
           <h1 id="titulo">Mudarte<br>cambia todo<span class="accent">.</span></h1>
           <p class="hero-description">Te acompañamos a comprar, vender o alquilar tu propiedad en Zona Sur.</p>
           <div class="hero-actions">
-            <a class="button button-light" href="#servicios">Explorá los servicios <span class="icon" aria-hidden="true">arrow_forward</span></a>
-            <a class="text-link" href="#contacto">Hablemos <span class="icon" aria-hidden="true">arrow_outward</span></a>
+            <a class="button button-light" href="#servicios">Explorá los servicios <span class="direction-mark direction-mark-forward" aria-hidden="true"></span></a>
+            <a class="text-link" href="#contacto">Hablemos <span class="direction-mark" aria-hidden="true"></span></a>
           </div>
         </div>
       </div>
@@ -55,19 +54,25 @@
       </div>
       <div class="service-list">
         <a class="service" href="#contacto" data-topic="Comprar">
-          <span class="service-icon icon" aria-hidden="true">home</span>
-          <div><h3>Comprar</h3><p>Encontrá una propiedad para vivir o invertir.</p></div>
-          <span class="service-arrow icon" aria-hidden="true">arrow_outward</span>
+          <div class="service-art"><img src="assets/servicio-comprar.webp" alt="" width="540" height="540" loading="lazy"></div>
+          <div class="service-content">
+            <div><h3>Comprar</h3><p>Encontrá una propiedad para vivir o invertir.</p></div>
+            <span class="service-arrow" aria-hidden="true"><span class="direction-mark"></span></span>
+          </div>
         </a>
         <a class="service" href="#contacto" data-topic="Vender o tasar">
-          <span class="service-icon icon" aria-hidden="true">apartment</span>
-          <div><h3>Vender o tasar</h3><p>Conocé el valor de tu propiedad y planificá la venta.</p></div>
-          <span class="service-arrow icon" aria-hidden="true">arrow_outward</span>
+          <div class="service-art"><img src="assets/servicio-vender.webp" alt="" width="540" height="540" loading="lazy"></div>
+          <div class="service-content">
+            <div><h3>Vender o tasar</h3><p>Conocé el valor de tu propiedad y planificá la venta.</p></div>
+            <span class="service-arrow" aria-hidden="true"><span class="direction-mark"></span></span>
+          </div>
         </a>
         <a class="service" href="#contacto" data-topic="Alquilar">
-          <span class="service-icon icon" aria-hidden="true">search</span>
-          <div><h3>Alquilar</h3><p>Consultanos por casas y departamentos en alquiler.</p></div>
-          <span class="service-arrow icon" aria-hidden="true">arrow_outward</span>
+          <div class="service-art"><img src="assets/servicio-alquilar.webp" alt="" width="540" height="540" loading="lazy"></div>
+          <div class="service-content">
+            <div><h3>Alquilar</h3><p>Consultanos por casas y departamentos en alquiler.</p></div>
+            <span class="service-arrow" aria-hidden="true"><span class="direction-mark"></span></span>
+          </div>
         </a>
       </div>
     </section>
@@ -75,14 +80,13 @@
     <section class="about" id="quienes" aria-labelledby="titulo-equipo">
       <figure class="about-figure">
         <img class="about-photo" src="assets/entrega-de-llaves.webp" alt="Un asesor inmobiliario pone las llaves sobre la mesa frente a una clienta" loading="lazy" width="1536" height="1024">
-        <figcaption>Imagen ilustrativa</figcaption>
       </figure>
       <div class="shell about-layout">
         <div class="about-copy">
           <p class="eyebrow">Quiénes somos</p>
           <h2 id="titulo-equipo">De la primera visita a las llaves<span class="accent">.</span></h2>
           <p>Somos REMAX Actitud, una oficina de servicios inmobiliarios en Lomas de Zamora. Te orientamos desde la primera consulta hasta el momento de mudarte.</p>
-          <a class="text-link" href="#contacto">Hablá con el equipo <span class="icon" aria-hidden="true">arrow_outward</span></a>
+          <a class="text-link" href="#contacto">Hablá con el equipo <span class="direction-mark" aria-hidden="true"></span></a>
         </div>
       </div>
     </section>
@@ -91,11 +95,11 @@
       <div class="shell careers-layout">
         <div>
           <p class="eyebrow">Sumate al equipo</p>
-          <h2 id="titulo-sumate">Desarrollá tu carrera inmobiliaria.</h2>
+          <h2 id="titulo-sumate">Construí tu carrera inmobiliaria<span class="accent">.</span></h2>
         </div>
         <div class="careers-details">
           <p>Formate con capacitación continua, herramientas de trabajo y la supervisión de un corredor inmobiliario.</p>
-          <a class="button button-outline" href="https://remaxactitud.sherlockhr.com/ofertas/" target="_blank" rel="noopener noreferrer">Ver búsquedas abiertas <span class="icon" aria-hidden="true">arrow_outward</span></a>
+          <a class="button button-light" href="https://remaxactitud.sherlockhr.com/ofertas/" target="_blank" rel="noopener noreferrer">Ver búsquedas abiertas <span class="direction-mark" aria-hidden="true"></span></a>
         </div>
       </div>
     </section>
@@ -107,9 +111,9 @@
           <h2 id="titulo-contacto">Hablemos<span class="accent">.</span></h2>
           <p>Escribinos por WhatsApp o correo para que podamos ayudarte.</p>
           <ul class="contact-details">
-            <li><span class="icon" aria-hidden="true">sms</span><div><strong>WhatsApp</strong><a href="https://wa.me/5491163053758" target="_blank" rel="noopener noreferrer">+54 9 11 6305-3758</a><a href="https://wa.me/5491173628984" target="_blank" rel="noopener noreferrer">+54 9 11 7362-8984</a></div></li>
-            <li><span class="icon" aria-hidden="true">mail</span><div><strong>Correo electrónico</strong><a href="mailto:actitud@remax.com.ar">actitud@remax.com.ar</a></div></li>
-            <li><span class="icon" aria-hidden="true">location_on</span><div><strong>Oficina</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=REMAX+Actitud+Loria+576+Lomas+de+Zamora" target="_blank" rel="noopener noreferrer">Loria 576, Lomas de Zamora, Buenos Aires</a></div></li>
+            <li><strong>WhatsApp</strong><div><a href="https://wa.me/5491163053758" target="_blank" rel="noopener noreferrer">+54 9 11 6305-3758</a><a href="https://wa.me/5491173628984" target="_blank" rel="noopener noreferrer">+54 9 11 7362-8984</a></div></li>
+            <li><strong>Correo electrónico</strong><a href="mailto:actitud@remax.com.ar">actitud@remax.com.ar</a></li>
+            <li><strong>Oficina</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=REMAX+Actitud+Loria+576+Lomas+de+Zamora" target="_blank" rel="noopener noreferrer">Loria 576, Lomas de Zamora, Buenos Aires</a></li>
           </ul>
         </div>
         <form class="contact-form" hidden>
@@ -125,7 +129,7 @@
           <input id="nombre" name="nombre" autocomplete="name" required maxlength="100">
           <label for="mensaje">Tu mensaje</label>
           <textarea id="mensaje" name="mensaje" rows="4" required maxlength="1000"></textarea>
-          <button class="button button-blue" type="submit">Continuar en WhatsApp <span class="icon" aria-hidden="true">arrow_outward</span></button>
+          <button class="button button-blue" type="submit">Continuar en WhatsApp <span class="direction-mark" aria-hidden="true"></span></button>
           <p class="form-note">El mensaje queda listo para que lo envíes desde WhatsApp.</p>
         </form>
       </div>
@@ -136,7 +140,7 @@
     <div class="shell">
       <div class="footer-top">
         <a class="brand" href="#" aria-label="REMAX Actitud, volver al inicio"><img src="assets/remax-actitud-claro.png" alt="REMAX Actitud" loading="lazy" width="964" height="115"></a>
-        <a href="https://www.instagram.com/remax_actitud/" target="_blank" rel="noopener noreferrer">Instagram <span class="icon" aria-hidden="true">arrow_outward</span></a>
+        <a href="https://www.instagram.com/remax_actitud/" target="_blank" rel="noopener noreferrer">Instagram <span class="direction-mark" aria-hidden="true"></span></a>
       </div>
       <div class="footer-legal">
         <p><strong>Corredor Público Inmobiliario</strong><br>Ezequiel Oscar Vega · Matrícula N.º 9931</p>
