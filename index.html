@@ -8,7 +8,7 @@
   <title>REMAX Actitud | Servicios inmobiliarios en Zona Sur y CABA</title>
   <link rel="icon" type="image/png" href="assets/globo.png">
   <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=11">
   <script src="main.js?v=5" defer></script>
 </head>
 <body>
@@ -31,8 +31,7 @@
     </div>
   </header>
   <a class="whatsapp-float" href="https://wa.me/5491163053758" target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp">
-    <span class="whatsapp-mark" aria-hidden="true"><span></span></span>
-    <span class="whatsapp-label">WhatsApp</span>
+    <img class="whatsapp-mark" src="assets/whatsapp-blanco.png" alt="" width="24" height="24">
   </a>
   <main id="contenido">
     <section class="hero" aria-labelledby="titulo">
@@ -129,7 +128,7 @@
           <p class="eyebrow eyebrow-blue">Contacto</p>
           <h2 id="titulo-contacto">Hablemos<span class="accent">.</span></h2>
           <a class="contact-primary" href="https://wa.me/5491163053758" target="_blank" rel="noopener noreferrer">
-            <span class="contact-primary-icon" aria-hidden="true"><span class="whatsapp-mark"><span></span></span></span>
+            <span class="contact-primary-icon" aria-hidden="true"><img class="whatsapp-mark" src="assets/whatsapp-blanco.png" alt="" width="24" height="24"></span>
             <span><strong>Escribinos por WhatsApp</strong><span class="contact-primary-number">+54 9 11 6305-3758</span></span>
             <span class="direction-mark" aria-hidden="true"></span>
           </a>
@@ -169,17 +168,54 @@
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" id="pie">
     <div class="shell">
-      <div class="footer-top">
-        <a class="brand" href="#" aria-label="REMAX Actitud, volver al inicio"><img src="assets/remax-actitud-claro.png" alt="REMAX Actitud" loading="lazy" width="964" height="115"></a>
-        <a href="https://www.instagram.com/remax_actitud/" target="_blank" rel="noopener noreferrer">Instagram <span class="direction-mark" aria-hidden="true"></span></a>
+      <div class="footer-main">
+        <div class="footer-identity">
+          <a class="brand" href="./" aria-label="REMAX Actitud, volver al inicio">
+            <img src="assets/remax-actitud-claro.png" alt="REMAX Actitud" width="964" height="115" loading="lazy">
+          </a>
+          <p>Servicios inmobiliarios en Zona Sur y CABA</p>
+          <a class="footer-social" href="https://www.instagram.com/remax_actitud/" target="_blank" rel="noopener noreferrer">Instagram <span class="direction-mark" aria-hidden="true"></span></a>
+        </div>
+        <nav class="footer-column" aria-label="Navegación del pie de página">
+          <h2>Explorá</h2>
+          <ul class="footer-links">
+            <li><a href="./#servicios">Servicios</a></li>
+            <li><a href="tasaciones.html">Tasaciones</a></li>
+            <li><a href="zonas.html">Zonas</a></li>
+            <li><a href="sumate.html">Sumate al equipo</a></li>
+          </ul>
+        </nav>
+        <div class="footer-column footer-contact">
+          <h2>Contacto</h2>
+          <a class="footer-whatsapp" href="https://wa.me/5491163053758" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+            <img class="whatsapp-mark" src="assets/whatsapp-blanco.png" alt="" width="24" height="24"> WhatsApp
+          </a>
+          <ul class="footer-links">
+            <li><a href="mailto:actitud@remax.com.ar">actitud@remax.com.ar</a></li>
+            <li><a href="https://www.google.com/maps?cid=2820389112921853780" target="_blank" rel="noopener noreferrer">Loria 576, Lomas de Zamora</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-legal">
-        <p><strong>Corredores Públicos Inmobiliarios</strong><br>Ezequiel Oscar Vega · Matrícula N.º 9931<br>Alejandra Edit Gurgone · Matrícula CPMCLZ 4355</p>
+
+      <section class="footer-credentials" aria-labelledby="footer-profesionales">
+        <h2 id="footer-profesionales">Corredores Públicos Inmobiliarios</h2>
+        <ul>
+          <li><strong>Ezequiel Oscar Vega</strong><span>Matrícula N.º 9931</span></li>
+          <li><strong>Alejandra Edit Gurgone</strong><span>Matrícula CPMCLZ 4355</span></li>
+        </ul>
+      </section>
+
+      <details class="footer-disclosure">
+        <summary>Información legal</summary>
         <p>En cumplimiento de las leyes provinciales que regulan el corretaje inmobiliario, la Ley Nacional 25.028, la Ley 22.802 de Lealtad Comercial, la Ley 24.240 de Defensa al Consumidor y las normas del Código Civil y Comercial de la Nación y constitucionales, los agentes no ejercen el corretaje inmobiliario. La intermediación y conclusión de las operaciones corresponde al corredor matriculado de la oficina REMAX Actitud.</p>
+      </details>
+
+      <div class="footer-bottom">
+        <p class="copyright">© REMAX Actitud. Todos los derechos reservados.</p>
+        <a class="footer-toplink" href="#">Volver arriba <span class="direction-mark" aria-hidden="true"></span></a>
       </div>
-      <p class="copyright">© REMAX Actitud. Todos los derechos reservados.</p>
     </div>
   </footer>
 </body>
