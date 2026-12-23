@@ -1105,6 +1105,24 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .service-guide-list h3 { font-size: clamp(1.2rem, 2vw, 1.8rem); line-height: 1.15; }
 .service-guide-list p { max-width: 46ch; color: var(--muted); font-size: clamp(.94rem, 1.15vw, 1.03rem); }
 
+.sale-guide {
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr);
+  align-items: stretch;
+  gap: clamp(26px, 6vw, 100px);
+}
+.sale-guide .service-guide-list { margin-top: clamp(20px, 3vw, 42px); }
+.sale-guide .service-guide-list li { grid-template-columns: minmax(0, 1fr); }
+.sale-guide .text-link { display: block; width: fit-content; margin-top: 6px; }
+.sale-guide-photo { position: relative; background: #695744; }
+.sale-guide-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 44% center;
+}
+
 .service-faq { background: #eae6da; }
 .service-questions { border-block: 1px solid #b8b19f; }
 .service-question + .service-question { border-top: 1px solid #b8b19f; }
@@ -1201,6 +1219,7 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 @media (max-width: 760px) {
   .service-guide, .service-faq-inner { grid-template-columns: minmax(0, 1fr); }
   .service-guide-list li { grid-template-columns: minmax(0, 1fr); }
+  .sale-guide-photo { aspect-ratio: 2 / 1; }
   .service-consult { grid-template-columns: minmax(0, 1fr); }
   .service-consult-photo, .service-consult-inner { grid-area: auto; }
   .service-consult-photo { min-height: 0; height: clamp(190px, 56vw, 320px); }
@@ -1215,5 +1234,7 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 
 @media (max-width: 680px) {
   .service-page-hero .detail-hero-layout { min-height: clamp(420px, 70svh, 585px); }
+  .sale-hero .hero-photo { object-position: 42% top; }
+  .sale-hero .hero-figure::after { background: linear-gradient(0deg, #000e35fc, #071d4aeb 34%, #12396766 66%, transparent 92%); }
   .service-catalog-page .services-catalog-photo { aspect-ratio: 16 / 9; }
 }
