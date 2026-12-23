@@ -1075,46 +1075,44 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 }
 
 .service-page-hero .detail-hero-layout { min-height: clamp(470px, 78svh, 720px); }
-.service-page-hero .detail-actions .button, .service-consult .button { border-radius: 4px; }
+.service-page-hero .detail-actions .button { border-radius: 4px; }
 
-.service-guide, .service-faq-inner { padding-block: clamp(44px, 7.3vw, 108px); }
-.service-guide, .service-faq-inner {
+.service-page-hero .hero-figure::after {
+  background: linear-gradient(90deg, #061332f7, #0a1a39eb 29%, #0a1a39bb 42%, #10264620 66%, transparent 84%);
+}
+
+.service-guide { padding-block: clamp(44px, 7.3vw, 108px); }
+.service-guide > div { position: relative; padding-inline-end: 46%; }
+.service-faq-inner {
+  padding-block: clamp(28px, 4vw, 62px);
   display: grid;
   grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
   align-items: start;
   gap: clamp(22px, 6vw, 96px);
 }
-.service-guide h2, .service-consult h2, .service-faq h2 {
+.service-guide h2, .service-faq h2 {
   max-width: 15ch;
   font-size: clamp(2.05rem, 4.15vw, 4.6rem);
   letter-spacing: -.06em;
 }
 .service-guide-list {
-  margin: 0;
+  margin: clamp(20px, 3vw, 42px) 0 0;
   padding: 0;
   border-block: 1px solid #b8b19f;
   list-style: none;
 }
 .service-guide-list li {
   display: grid;
-  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
-  gap: 7px clamp(14px, 2.2vw, 33px);
+  gap: 7px;
   padding-block: clamp(17px, 2.6vw, 34px);
 }
 .service-guide-list li + li { border-top: 1px solid var(--line); }
 .service-guide-list h3 { font-size: clamp(1.2rem, 2vw, 1.8rem); line-height: 1.15; }
 .service-guide-list p { max-width: 46ch; color: var(--muted); font-size: clamp(.94rem, 1.15vw, 1.03rem); }
 
-.sale-hero .hero-figure::after {
-  background: linear-gradient(90deg, #061332f7, #0a1a39eb 29%, #0a1a39bb 42%, #10264620 66%, transparent 84%);
-}
-.sale-guide { display: block; }
-.sale-guide > div { position: relative; padding-inline-end: 46%; }
-.sale-guide .service-guide-list { margin-top: clamp(20px, 3vw, 42px); }
-.sale-guide .service-guide-list li { grid-template-columns: minmax(0, 1fr); }
-.sale-guide .text-link { display: block; width: fit-content; margin-top: 6px; }
-.sale-guide-photo { position: absolute; inset: 0 0 0 auto; width: 40%; background: #695744; }
-.sale-guide-photo img {
+.service-guide .text-link { display: block; width: fit-content; margin-top: 6px; }
+.service-guide-photo { position: absolute; inset: 0 0 0 auto; width: 40%; background: #695744; }
+.service-guide-photo img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1123,12 +1121,7 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   object-position: 44% center;
 }
 
-.service-faq.sale-faq { background: #efebe0; }
-.sale-faq .service-faq-inner { padding-block: clamp(28px, 4vw, 62px); }
-.sale-faq .service-questions, .sale-faq .service-question + .service-question { border-color: var(--line); }
-.sale-faq .service-question summary { min-height: 48px; padding-block: 10px; }
-
-.sale-office, .sale-valuation-inner {
+.sale-office, .service-next-inner {
   display: grid;
   align-items: center;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1144,7 +1137,7 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   object-fit: cover;
   object-position: 58% center;
 }
-.sale-office h2, .sale-valuation h2 {
+.sale-office h2, .service-next h2 {
   max-width: 17ch;
   font-size: clamp(1.9rem, 3.5vw, 4rem);
   letter-spacing: -.06em;
@@ -1161,24 +1154,24 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 }
 .sale-brokers li { padding-top: 9px; border-top: 1px solid var(--line); font-size: .9rem; }
 .sale-brokers span { display: block; color: var(--muted); font-size: .83rem; }
-.sale-valuation { background: linear-gradient(130deg, #fffdf7, #f0ebdf); border-top: 1px solid var(--line); }
-.sale-valuation-inner { align-items: start; padding-block: clamp(28px, 5vw, 70px); }
-.sale-valuation p { max-width: 49ch; margin-top: 9px; color: var(--muted); }
-.sale-valuation .detail-actions { margin-top: 0; }
-.sale-valuation .button { border-radius: 4px; }
-.sale-office .text-link, .sale-valuation .detail-actions .text-link { color: var(--blue-text); }
-.sale-valuation #tasacion-whatsapp { font-size: .85rem; }
+.service-next { background: linear-gradient(130deg, #fffdf7, #f0ebdf); border-top: 1px solid var(--line); }
+.service-next-inner { align-items: start; padding-block: clamp(28px, 5vw, 70px); }
+.service-next p { max-width: 49ch; margin-top: 9px; color: var(--muted); }
+.service-next .detail-actions { margin-top: 0; }
+.service-next .button { border-radius: 4px; }
+.sale-office .text-link, .service-next .detail-actions .text-link { color: var(--blue-text); }
+.service-next #consulta-whatsapp { font-size: .85rem; }
 
-.service-faq { background: #eae6da; }
-.service-questions { border-block: 1px solid #b8b19f; }
-.service-question + .service-question { border-top: 1px solid #b8b19f; }
+.service-faq { background: #efebe0; }
+.service-questions { border-block: 1px solid var(--line); }
+.service-question + .service-question { border-top: 1px solid var(--line); }
 .service-question summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  min-height: 58px;
-  padding: 13px 4px;
+  min-height: 48px;
+  padding: 10px 4px;
   color: var(--navy);
   font-size: clamp(1rem, 1.65vw, 1.35rem);
   font-weight: 730;
@@ -1209,36 +1202,6 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 }
 .service-question p a { color: var(--blue-text); text-decoration: underline; text-underline-offset: .2em; }
 
-.service-consult {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: linear-gradient(130deg, #fffdf7, #f0ebdf);
-  color: var(--navy);
-}
-.service-consult-inner {
-  grid-area: 1 / 2;
-  align-self: center;
-  padding: clamp(30px, 5.3vw, 84px) var(--gutter);
-  padding-inline-end: max(var(--gutter), calc((100vw - 1500px) / 2));
-}
-.service-consult-photo { position: relative; grid-area: 1 / 1; min-height: 100%; background: #51473a; }
-.service-consult-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% center; }
-.service-consult h2 { color: inherit; text-wrap: initial; }
-.service-consult p { max-width: 43ch; margin-top: 14px; color: var(--muted); }
-.service-consult-options { min-width: 0; }
-.service-consult-options .detail-actions { margin-top: 22px; }
-.service-consult-related {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 19px;
-  margin: 17px 0 0;
-  padding: 11px 0 0;
-  border-top: 1px solid var(--line);
-  list-style: none;
-}
-.service-consult .text-link { color: var(--blue-text); }
-.service-consult .text-link:hover { color: var(--navy); }
-
 .service-catalog-page .services-catalog { gap: clamp(16px, 2.4vw, 37px); }
 .service-catalog-page .service {
   overflow: clip;
@@ -1263,32 +1226,21 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .service-catalog-page .service p { color: var(--muted); font-size: .94rem; }
 
 @media (max-width: 760px) {
-  .service-guide, .service-faq-inner { grid-template-columns: minmax(0, 1fr); }
-  .service-guide-list li { grid-template-columns: minmax(0, 1fr); }
-  .sale-guide > div { padding-inline-end: 0; }
-  .sale-guide-photo { position: relative; inset: auto; width: 100%; aspect-ratio: 2 / 1; margin-top: 9px; }
-  .sale-office, .sale-valuation-inner { grid-template-columns: minmax(0, 1fr); }
+  .service-faq-inner { grid-template-columns: minmax(0, 1fr); }
+  .service-guide > div { padding-inline-end: 0; }
+  .service-guide-photo { position: relative; inset: auto; width: 100%; aspect-ratio: 2 / 1; margin-top: 9px; }
+  .sale-office, .service-next-inner { grid-template-columns: minmax(0, 1fr); }
   .sale-office-photo img { min-height: 0; aspect-ratio: 16 / 9; }
-  .sale-valuation-inner { gap: 16px; }
-  .sale-valuation h2 { max-width: none; font-size: clamp(1.65rem, 7vw, 2.4rem); }
-  .sale-valuation p { font-size: .94rem; }
-  .sale-valuation .detail-actions { display: grid; gap: 4px; }
-  .sale-valuation .detail-actions .text-link { justify-self: start; }
-  .service-consult { grid-template-columns: minmax(0, 1fr); }
-  .service-consult-photo, .service-consult-inner { grid-area: auto; }
-  .service-consult-photo { min-height: 0; height: clamp(190px, 56vw, 320px); }
-  .service-consult-related .text-link {
-    min-height: 44px;
-    padding-block: 0;
-    border-bottom: 0;
-    text-decoration: underline;
-    text-underline-offset: .28em;
-  }
+  .service-next-inner { gap: 16px; }
+  .service-next h2 { max-width: none; font-size: clamp(1.65rem, 7vw, 2.4rem); }
+  .service-next p { font-size: .94rem; }
+  .service-next .detail-actions { display: grid; gap: 4px; }
+  .service-next .detail-actions .text-link { justify-self: start; }
 }
 
 @media (max-width: 680px) {
   .service-page-hero .detail-hero-layout { min-height: clamp(420px, 70svh, 585px); }
   .sale-hero .hero-photo { object-position: 42% top; }
-  .sale-hero .hero-figure::after { background: linear-gradient(0deg, #08132af7, #08142be8 34%, #0a1939bf 48%, #1233551a 76%, transparent 92%); }
+  .service-page-hero .hero-figure::after { background: linear-gradient(0deg, #08132af7, #08142be8 34%, #0a1939bf 48%, #1233551a 76%, transparent 92%); }
   .service-catalog-page .services-catalog-photo { aspect-ratio: 16 / 9; }
 }
