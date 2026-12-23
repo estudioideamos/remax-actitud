@@ -1,11 +1,11 @@
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.nav');
 const header = menuButton.closest('.header');
-const menuBackdrop = document.createElement('div');
-menuBackdrop.className = 'menu-backdrop';
-menuBackdrop.hidden = true;
-menuBackdrop.setAttribute('aria-hidden', 'true');
-header.prepend(menuBackdrop);
+const headerBrand = header.querySelector('.brand');
+const headerLogo = headerBrand.querySelector('img');
+const defaultLogo = headerLogo.getAttribute('src');
+const whatsappFloat = document.querySelector('.whatsapp-float');
+const pageRegions = document.querySelectorAll('body > .skip-link, body > main, body > footer');
 const mobile = window.matchMedia('(max-width: 900px)');
 const compactFooter = window.matchMedia('(max-width: 680px)');
 const footerGroups = document.querySelectorAll('.footer-group');
@@ -21,7 +21,22 @@ function setMenuOpen(open) {
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   navigation.hidden = mobile.matches && !open;
-  menuBackdrop.hidden = !open;
+  pageRegions.forEach((region) => { region.inert = open; });
+  document.documentElement.toggleAttribute('data-menu-open', open);
+
+  if (open) {
+    header.setAttribute('role', 'dialog');
+    header.setAttribute('aria-modal', 'true');
+    header.setAttribute('aria-label', 'Menú principal');
+    headerLogo.src = 'assets/remax-actitud-claro.png';
+    header.append(whatsappFloat);
+  } else if (header.contains(whatsappFloat)) {
+    header.removeAttribute('role');
+    header.removeAttribute('aria-modal');
+    header.removeAttribute('aria-label');
+    headerLogo.src = defaultLogo;
+    header.after(whatsappFloat);
+  }
 }
 
 function updateNavigation() {
@@ -32,14 +47,12 @@ function updateNavigation() {
 updateNavigation();
 mobile.addEventListener('change', updateNavigation);
 menuButton.addEventListener('click', () => {
-  setMenuOpen(menuButton.getAttribute('aria-expanded') === 'false');
+  const open = menuButton.getAttribute('aria-expanded') === 'false';
+  setMenuOpen(open);
+  if (open) menuButton.focus({ preventScroll: true });
 });
-menuBackdrop.addEventListener('click', () => {
-  setMenuOpen(false);
-  menuButton.focus({ preventScroll: true });
-});
-header.addEventListener('focusout', (event) => {
-  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenuOpen(false);
+headerBrand.addEventListener('click', () => {
+  if (menuButton.getAttribute('aria-expanded') === 'true') setMenuOpen(false);
 });
 navigation.addEventListener('click', (event) => {
   const link = event.target.closest('a');
@@ -55,13 +68,24 @@ navigation.addEventListener('click', (event) => {
   }
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+  if (menuButton.getAttribute('aria-expanded') !== 'true') return;
+  if (event.key === 'Escape') {
     setMenuOpen(false);
-    menuButton.focus();
+    menuButton.focus({ preventScroll: true });
+  }
+  if (event.key === 'Tab') {
+    const items = header.querySelectorAll('a[href], button');
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 });
-
-const whatsappFloat = document.querySelector('.whatsapp-float');
 
 const marquees = document.querySelectorAll('[data-marquee]');
 if (marquees.length) {
