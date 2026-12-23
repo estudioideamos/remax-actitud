@@ -8,7 +8,7 @@
   <title>Conocé el valor de tu propiedad | REMAX Actitud</title>
   <link rel="icon" type="image/png" href="assets/globo.png">
   <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="styles.css?v=26">
   <script src="main.js?v=7" defer></script>
 </head>
 <body>
@@ -19,7 +19,7 @@
       <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion" hidden><span class="menu-mark" aria-hidden="true"></span></button>
       <nav class="nav" id="navegacion" aria-label="Navegación principal">
         <a href="./#servicios">Servicios</a>
-        <a href="./#quienes">Quiénes somos</a>
+        <a href="quienes-somos.html">Quiénes somos</a>
         <a href="zonas.html">Zonas</a>
         <a href="sumate.html">Sumate al equipo</a>
         <a class="nav-contact" href="contacto.html">Contactanos</a>
@@ -30,7 +30,13 @@
     <img class="whatsapp-mark" src="assets/whatsapp-blanco.png" alt="" width="24" height="24">
   </a>
   <main id="contenido">
-    <section class="detail-hero detail-hero-illustrated" aria-labelledby="titulo">
+    <section class="detail-hero detail-hero-photo" aria-labelledby="titulo">
+      <figure class="hero-figure">
+        <picture>
+          <source media="(max-width: 680px)" srcset="assets/portada-tasaciones-movil.webp" width="840" height="560">
+          <img class="hero-photo" src="assets/portada-tasaciones.webp" alt="" width="1536" height="1024" fetchpriority="high">
+        </picture>
+      </figure>
       <div class="shell detail-hero-layout">
         <div class="detail-intro">
           <p class="eyebrow">Tasaciones</p>
@@ -41,7 +47,6 @@
             <a class="text-link" href="contacto.html?consulta=tasacion#consulta">Usar el formulario</a>
           </div>
         </div>
-        <div class="detail-art"><img src="assets/servicio-vender.webp" alt="" width="540" height="540"></div>
       </div>
     </section>
     <section class="shell detail-layout" aria-labelledby="guia">
@@ -79,6 +84,7 @@
             <div class="footer-panel">
               <ul class="footer-links">
                 <li><a href="./#servicios">Servicios</a></li>
+                <li><a href="quienes-somos.html">Quiénes somos</a></li>
                 <li><a href="tasaciones.html">Tasaciones</a></li>
                 <li><a href="zonas.html">Zonas</a></li>
                 <li><a href="sumate.html">Sumate al equipo</a></li>
