@@ -96,7 +96,7 @@
   </script>
   <link rel="icon" type="image/png" href="assets/globo.png">
   <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=44">
+  <link rel="stylesheet" href="styles.css?v=45">
   <script src="main.js?v=14" type="module"></script>
 </head>
 <body>
@@ -150,6 +150,14 @@
           <li>
             <h3>Definí un precio de salida</h3>
             <p>La tasación tiene en cuenta el estado de tu propiedad y el valor de inmuebles comparables. <a class="text-link" href="tasaciones.html">Cómo pedir una tasación</a></p>
+            <figure class="sale-guide-photo">
+              <picture>
+                <source media="(max-width: 760px)" type="image/avif" srcset="assets/portada-tasaciones-movil.avif" width="840" height="560">
+                <source media="(max-width: 760px)" srcset="assets/portada-tasaciones-movil.webp" width="840" height="560">
+                <source type="image/avif" srcset="assets/portada-tasaciones.avif" width="1536" height="1024">
+                <img src="assets/portada-tasaciones.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+              </picture>
+            </figure>
           </li>
           <li>
             <h3>Prepará la publicación y las visitas</h3>
@@ -157,19 +165,11 @@
           </li>
         </ol>
       </div>
-      <figure class="sale-guide-photo">
-        <picture>
-          <source media="(max-width: 760px)" type="image/avif" srcset="assets/portada-tasaciones-movil.avif" width="840" height="560">
-          <source media="(max-width: 760px)" srcset="assets/portada-tasaciones-movil.webp" width="840" height="560">
-          <source type="image/avif" srcset="assets/portada-tasaciones.avif" width="1536" height="1024">
-          <img src="assets/portada-tasaciones.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
-        </picture>
-      </figure>
     </section>
 
-    <section class="service-faq" aria-labelledby="preguntas">
+    <section class="service-faq sale-faq" aria-labelledby="preguntas">
       <div class="shell service-faq-inner">
-        <h2 id="preguntas">Dudas antes de publicar una propiedad</h2>
+        <h2 id="preguntas">Antes de publicar</h2>
         <div class="service-questions">
           <details class="service-question" open>
             <summary>¿Qué se tiene en cuenta para definir el precio de salida?</summary>

@@ -1105,15 +1105,15 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .service-guide-list h3 { font-size: clamp(1.2rem, 2vw, 1.8rem); line-height: 1.15; }
 .service-guide-list p { max-width: 46ch; color: var(--muted); font-size: clamp(.94rem, 1.15vw, 1.03rem); }
 
-.sale-guide {
-  grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr);
-  align-items: stretch;
-  gap: clamp(26px, 6vw, 100px);
+.sale-hero .hero-figure::after {
+  background: linear-gradient(90deg, #061332f7, #0a1a39eb 29%, #0a1a39bb 42%, #10264620 66%, transparent 84%);
 }
+.sale-guide { display: block; }
+.sale-guide > div { position: relative; padding-inline-end: 46%; }
 .sale-guide .service-guide-list { margin-top: clamp(20px, 3vw, 42px); }
 .sale-guide .service-guide-list li { grid-template-columns: minmax(0, 1fr); }
 .sale-guide .text-link { display: block; width: fit-content; margin-top: 6px; }
-.sale-guide-photo { position: relative; background: #695744; }
+.sale-guide-photo { position: absolute; inset: 0 0 0 auto; width: 40%; background: #695744; }
 .sale-guide-photo img {
   position: absolute;
   inset: 0;
@@ -1122,6 +1122,11 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   object-fit: cover;
   object-position: 44% center;
 }
+
+.service-faq.sale-faq { background: #efebe0; }
+.sale-faq .service-faq-inner { padding-block: clamp(28px, 4vw, 62px); }
+.sale-faq .service-questions, .sale-faq .service-question + .service-question { border-color: var(--line); }
+.sale-faq .service-question summary { min-height: 48px; padding-block: 10px; }
 
 .sale-office, .sale-valuation-inner {
   display: grid;
@@ -1157,7 +1162,7 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .sale-brokers li { padding-top: 9px; border-top: 1px solid var(--line); font-size: .9rem; }
 .sale-brokers span { display: block; color: var(--muted); font-size: .83rem; }
 .sale-valuation { background: linear-gradient(130deg, #fffdf7, #f0ebdf); border-top: 1px solid var(--line); }
-.sale-valuation-inner { padding-block: clamp(28px, 5vw, 70px); }
+.sale-valuation-inner { align-items: start; padding-block: clamp(28px, 5vw, 70px); }
 .sale-valuation p { max-width: 49ch; margin-top: 9px; color: var(--muted); }
 .sale-valuation .detail-actions { margin-top: 0; }
 .sale-valuation .button { border-radius: 4px; }
@@ -1260,12 +1265,15 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 @media (max-width: 760px) {
   .service-guide, .service-faq-inner { grid-template-columns: minmax(0, 1fr); }
   .service-guide-list li { grid-template-columns: minmax(0, 1fr); }
-  .sale-guide-photo { aspect-ratio: 2 / 1; }
+  .sale-guide > div { padding-inline-end: 0; }
+  .sale-guide-photo { position: relative; inset: auto; width: 100%; aspect-ratio: 2 / 1; margin-top: 9px; }
   .sale-office, .sale-valuation-inner { grid-template-columns: minmax(0, 1fr); }
   .sale-office-photo img { min-height: 0; aspect-ratio: 16 / 9; }
   .sale-valuation-inner { gap: 16px; }
   .sale-valuation h2 { max-width: none; font-size: clamp(1.65rem, 7vw, 2.4rem); }
   .sale-valuation p { font-size: .94rem; }
+  .sale-valuation .detail-actions { display: grid; gap: 4px; }
+  .sale-valuation .detail-actions .text-link { justify-self: start; }
   .service-consult { grid-template-columns: minmax(0, 1fr); }
   .service-consult-photo, .service-consult-inner { grid-area: auto; }
   .service-consult-photo { min-height: 0; height: clamp(190px, 56vw, 320px); }
@@ -1281,6 +1289,6 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 @media (max-width: 680px) {
   .service-page-hero .detail-hero-layout { min-height: clamp(420px, 70svh, 585px); }
   .sale-hero .hero-photo { object-position: 42% top; }
-  .sale-hero .hero-figure::after { background: linear-gradient(0deg, #000e35fc, #071d4aeb 34%, #12396766 66%, transparent 92%); }
+  .sale-hero .hero-figure::after { background: linear-gradient(0deg, #08132af7, #08142be8 34%, #0a1939bf 48%, #1233551a 76%, transparent 92%); }
   .service-catalog-page .services-catalog-photo { aspect-ratio: 16 / 9; }
 }
