@@ -226,7 +226,11 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .about-copy { grid-column: 2; }
 .about-copy h2 { margin-top: 20px; max-width: 13ch; color: var(--cream); font-size: clamp(2.7rem, 5.6vw, 6.25rem); text-wrap: initial; }
 .about-copy > p:not(.eyebrow) { color: var(--cream); margin-top: 22px; max-width: 37ch; }
-.about-copy .text-link { margin-top: 27px; }
+.about-license { width: fit-content; max-width: 100%; margin: 22px 0 0; padding-top: 12px; border-top: 1px solid #f7f5ee62; }
+.about-license dt { font-size: .7rem; font-weight: 720; }
+.about-license dd { margin: 3px 0 0; font-size: .85rem; font-weight: 750; }
+.about-license dd span { font-weight: 550; }
+.about-copy .text-link { margin-top: 20px; }
 
 .careers { background: var(--cream); border-bottom: 1px solid var(--line); }
 .careers-layout { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); align-items: center; gap: 30px clamp(36px, 6.7vw, 105px); padding-block: clamp(57px, 7.8vw, 118px); }
@@ -335,12 +339,13 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   .contact-form .button { justify-self: stretch; }
   .whatsapp-float { justify-content: center; width: 50px; height: 50px; padding: 0; }
   .whatsapp-label { display: none; }
-  .hero-layout { min-height: clamp(530px, 79svh - var(--header-height), 655px); }
-  .hero-content { padding-block: 72px 65px; }
+  .hero-layout { min-height: clamp(430px, 67svh - var(--header-height), 555px); }
+  .hero-content { padding-block: 46px 40px; }
   .hero h1 { font-size: clamp(2.75rem, 11vw + .52rem, 5.3rem); }
   .hero-photo { object-position: 59% center; }
-  .hero-figure::after { background: linear-gradient(0deg, #080f21f2, #080f21bd 39%, #08101e06 77%); }
+  .hero-figure::after { background: linear-gradient(0deg, #080f21f2, #080f21c4 48%, #08101e06 88%); }
   .hero-actions .button { min-height: 47px; padding-inline: 13px; }
+  .services { padding-top: 37px; }
   .service-list { grid-template-columns: 1fr; gap: 14px; }
   .service { grid-template-columns: minmax(0, .75fr) minmax(0, 1fr); grid-template-rows: 1fr; min-height: 150px; }
   .service-art { aspect-ratio: auto; border-radius: 3px 0 0 3px; }
