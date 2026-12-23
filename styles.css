@@ -598,12 +598,9 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .zones-office-info address { margin-top: 7px; color: #dce5f7; font-size: .94rem; font-style: normal; }
 .zones-office-info .button { border-radius: 4px; }
 .zones-office-info :focus-visible { outline-color: var(--white); }
-.zones-office-views { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 2px; }
-.zones-office-views .zones-map { grid-column: 2; grid-row: 1; }
-.zones-office-front { grid-column: 1; grid-row: 1; scroll-margin-top: var(--header-height); background: #d6d7d5; }
+.zones-office-front { scroll-margin-top: var(--header-height); background: #d6d7d5; }
 .zones-office-front picture { display: block; }
-.zones-office-views img { width: 100%; height: clamp(245px, 30vw, 505px); object-fit: cover; }
-.zones-office-front img { object-position: 58% center; }
+.zones-office-front img { width: 100%; height: auto; max-height: 680px; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 58%; }
 
 .zones-visit { background: #fffdf7; }
 .zones-guide {
@@ -967,11 +964,10 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   .contact-page-hero .hero-photo { object-position: 48% center; }
   .contact-page-hero .detail-intro h1 { font-size: clamp(3.3rem, 12.5vw, 5.5rem); }
   .zones-hero .detail-intro h1 { font-size: clamp(2.45rem, 8.5vw, 4rem); }
-  .zones-cards, .zones-office-views, .zones-guide { grid-template-columns: minmax(0, 1fr); }
+  .zones-cards, .zones-guide { grid-template-columns: minmax(0, 1fr); }
   .zones-guide { grid-template-areas: "title" "steps" "next"; grid-template-rows: auto; }
   .zone-card-photo img { aspect-ratio: 16 / 9; }
-  .zones-office-views :is(.zones-map, .zones-office-front) { grid-column: auto; grid-row: auto; }
-  .zones-office-views img { height: clamp(210px, 65vw, 325px); }
+  .zones-office-front img { aspect-ratio: 16 / 10; }
   .career-hero .hero-figure::after {
     background: linear-gradient(0deg, #000e35f7, #09214dd9 40%, #1439674d 74%, #17395719);
   }
