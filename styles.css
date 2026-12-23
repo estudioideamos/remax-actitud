@@ -588,26 +588,31 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   .career-hero .hero-photo { object-position: 62% 53%; }
   .career-hero .hero-figure::after { background: linear-gradient(0deg, #080f21f2, #080f21c0 52%, #08101e08 88%); }
   .career-steps, .career-contact-layout { grid-template-columns: 1fr; }
+  .footer { text-align: center; }
   .footer-main { grid-template-columns: 1fr; gap: 0; padding-bottom: 0; }
   .footer-identity {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "brand social" "coverage coverage";
-    align-items: center;
-    gap: 5px 12px;
+    justify-items: center;
+    gap: 5px;
     padding-bottom: 20px;
   }
-  .footer-identity .brand { grid-area: brand; width: fit-content; }
-  .footer-identity p { grid-area: coverage; max-width: none; margin-top: 0; font-size: .8rem; }
-  .footer-identity .footer-social { grid-area: social; margin-top: 0; }
+  .footer-identity .brand { width: fit-content; }
+  .footer-identity p { max-width: none; margin-top: 0; font-size: .8rem; }
+  .footer-identity .footer-social { margin-top: 3px; }
   .footer-column h2 { display: none; }
   .footer-group { border-top: 1px solid var(--footer-line); }
   .footer-group > summary { display: flex; min-height: 48px; }
+  .footer details > summary { position: relative; justify-content: center; padding-inline: 32px; }
+  .footer details > summary::after { position: absolute; inset-inline-end: 0; top: 50%; transform: translateY(-50%); }
   .footer-group[open] { padding-bottom: 12px; }
   .footer-group .footer-links { margin-top: 1px; gap: 2px; }
   .footer-group .footer-links a { min-height: 34px; padding-block: 5px; }
   .footer-group .footer-whatsapp { min-height: 44px; margin: 0 0 6px; }
   .footer-credentials { grid-template-columns: 1fr; padding-block: 15px; }
+  .footer-credentials ul { gap: 12px 0; }
+  .footer-credentials li { padding-inline: 5px; border-left: 0; }
+  .footer-credentials li + li { border-inline-start: 1px solid var(--footer-line); }
+  .footer-bottom { flex-direction: column; justify-content: center; }
 }
 
 @media (max-width: 355px) {
