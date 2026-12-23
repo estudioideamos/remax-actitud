@@ -1,6 +1,15 @@
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.nav');
 const mobile = window.matchMedia('(max-width: 900px)');
+const compactFooter = window.matchMedia('(max-width: 680px)');
+const footerGroups = document.querySelectorAll('.footer-group');
+
+function updateFooterGroups() {
+  footerGroups.forEach((group) => { group.open = !compactFooter.matches; });
+}
+
+updateFooterGroups();
+compactFooter.addEventListener('change', updateFooterGroups);
 
 function setMenuOpen(open) {
   menuButton.setAttribute('aria-expanded', String(open));
