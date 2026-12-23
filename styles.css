@@ -173,26 +173,26 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 1.5;
+  aspect-ratio: 1.38;
   overflow: hidden;
   border-radius: 3px 3px 0 0;
   background:
-    radial-gradient(ellipse at 48% 44%, #334b88 0%, #14264e 45%, #091637 83%);
+    radial-gradient(ellipse at 48% 44%, #2b4277 0%, #14264e 46%, #091637 84%);
 }
 .service-art::before {
   content: "";
   position: absolute;
-  inset: 13px;
-  border: 1px solid #a3d4f22c;
-  background-image: linear-gradient(#a3d4f210 1px, transparent 1px), linear-gradient(90deg, #a3d4f210 1px, transparent 1px);
+  inset: 15px;
+  border: 1px solid #a3d4f21a;
+  background-image: linear-gradient(#a3d4f209 1px, transparent 1px), linear-gradient(90deg, #a3d4f209 1px, transparent 1px);
   background-position: center;
-  background-size: 32px 32px;
+  background-size: 39px 39px;
   pointer-events: none;
 }
 .service-art img {
   position: absolute;
-  width: 78%;
-  height: 94%;
+  width: 76%;
+  height: 86%;
   object-fit: contain;
   filter: drop-shadow(0 12px 14px #0008);
   transition: transform .28s ease;
@@ -327,6 +327,19 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   .menu-toggle:not([hidden]) + .nav { position: absolute; inset: 100% var(--gutter) auto; width: auto; background: var(--cream); border: 1px solid var(--line); box-shadow: 0 8px 24px #0002; padding: 12px; align-items: stretch; flex-direction: column; }
   .nav > a { padding: 9px; }
   .nav .nav-contact { align-self: flex-start; }
+  .whatsapp-float.whatsapp-float--docked {
+    top: calc((var(--header-height) - 44px) / 2);
+    right: calc(var(--gutter) + 55px);
+    bottom: auto;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding: 0;
+    box-shadow: none;
+  }
+  .whatsapp-float--docked .whatsapp-label { display: none; }
+  .whatsapp-float--docked:focus-visible { outline-color: var(--navy); }
   .hero-layout { min-height: 565px; }
   .hero h1 { font-size: clamp(3.7rem, 10vw, 6.6rem); }
   .service-arrow { width: 36px; height: 36px; }
@@ -349,8 +362,8 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   .service-list { grid-template-columns: 1fr; gap: 14px; }
   .service { grid-template-columns: minmax(0, .75fr) minmax(0, 1fr); grid-template-rows: 1fr; min-height: 150px; }
   .service-art { aspect-ratio: auto; border-radius: 3px 0 0 3px; }
-  .service-art::before { inset: 8px; background-size: 21px 21px; }
-  .service-art img { width: 96%; }
+  .service-art::before { inset: 9px; background-size: 26px 26px; }
+  .service-art img { width: 88%; }
   .service-content { align-items: center; border-top: 0; border-left: 1px solid #afc9ff37; padding: 13px 10px 13px 13px; }
   .service h3 { font-size: clamp(1.05rem, 3.7vw, 1.5rem); }
   .service p { font-size: .78rem; margin-top: 6px; }

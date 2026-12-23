@@ -34,6 +34,13 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+const whatsappFloat = document.querySelector('.whatsapp-float');
+const serviceList = document.querySelector('.service-list');
+const serviceVisibility = new IntersectionObserver(([entry]) => {
+  whatsappFloat.classList.toggle('whatsapp-float--docked', entry.isIntersecting);
+});
+serviceVisibility.observe(serviceList);
+
 const contactForm = document.querySelector('.contact-form');
 const topic = document.querySelector('#tema');
 const whatsappUrl = document.querySelector('.contact-primary').href;
