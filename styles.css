@@ -382,12 +382,12 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .detail-related { display: grid; row-gap: 13px; margin: 19px 0 0; }
 .detail-related .text-link { line-height: 1.35; }
 
-.zones-hero-layout {
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-  gap: clamp(24px, 5vw, 74px);
-  padding-block: clamp(42px, 6vw, 90px);
+.zones-search-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, .85fr);
+  align-items: start;
+  gap: clamp(24px, 4.2vw, 62px);
 }
-.zones-hero-layout h1 { font-size: clamp(2.7rem, 6vw, 6.25rem); }
 .zones-office { overflow: hidden; scroll-margin-top: calc(var(--header-height) + 12px); border: 1px solid #a3d4f252; border-radius: 4px; background: #fffdf7; color: var(--navy); }
 .zones-map { position: relative; background: #ede9dd; }
 .zones-map img { width: 100%; height: auto; }
@@ -401,7 +401,7 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .zones-office :focus-visible { outline-color: var(--blue); outline-offset: -2px; }
 
 .zones-section { padding-block: clamp(42px, 6.1vw, 92px); }
-.zones-section h2 { font-size: clamp(2.05rem, 4.2vw, 4rem); text-wrap: initial; }
+.zones-section > h2, .zones-search-layout > div > h2 { font-size: clamp(2.05rem, 4.2vw, 4rem); text-wrap: initial; }
 .zones-cards, .zones-checklist {
   display: grid;
   gap: clamp(12px, 2vw, 28px);
@@ -611,6 +611,7 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .footer-credit img { flex: none; width: 82px; height: auto; }
 
 @media (max-width: 900px) {
+  .zones-search-layout { grid-template-columns: 1fr; }
   :root { --header-height: 66px; }
   .header-inner { flex-wrap: wrap; gap: 0; }
   .nav { width: 100%; padding-bottom: 15px; gap: 8px 22px; flex-wrap: wrap; }
@@ -666,8 +667,7 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   .detail-hero-photo .hero-photo { object-position: 66% center; }
   .contact-page-hero .hero-photo { object-position: 48% center; }
   .contact-page-hero .detail-intro h1 { font-size: clamp(3.3rem, 12.5vw, 5.5rem); }
-  .zones-hero-layout, .zones-cards, .zones-checklist { grid-template-columns: 1fr; }
-  .zones-hero-layout { gap: 24px; }
+  .zones-cards, .zones-checklist { grid-template-columns: 1fr; }
   .office-visit-photo img { aspect-ratio: 1.6; }
   .office-visit-info { flex-direction: column; align-items: flex-start; }
   .office-visit-info .button { margin-inline-end: 0; }
