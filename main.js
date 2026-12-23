@@ -36,7 +36,7 @@ document.addEventListener('keydown', (event) => {
 
 const contactForm = document.querySelector('.contact-form');
 const topic = document.querySelector('#tema');
-const whatsappUrl = document.querySelector('.contact-details a').href;
+const whatsappUrl = document.querySelector('.contact-primary').href;
 
 contactForm.hidden = false;
 document.querySelectorAll('[data-topic]').forEach((link) => {

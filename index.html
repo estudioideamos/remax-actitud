@@ -8,8 +8,8 @@
   <title>REMAX Actitud | Servicios inmobiliarios en Lomas de Zamora</title>
   <link rel="icon" type="image/png" href="assets/globo.png">
   <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script src="main.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="main.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -31,7 +31,7 @@
   </header>
   <a class="whatsapp-float" href="https://wa.me/5491163053758" target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp">
     <span class="whatsapp-mark" aria-hidden="true"><span></span></span>
-    WhatsApp
+    <span class="whatsapp-label">WhatsApp</span>
   </a>
   <main id="contenido">
     <section class="hero" aria-labelledby="titulo">
@@ -108,34 +108,46 @@
       </div>
     </section>
 
-    <section class="section contact" id="contacto" aria-labelledby="titulo-contacto">
+    <section class="contact" id="contacto" aria-labelledby="titulo-contacto">
       <div class="shell contact-grid">
-        <div>
+        <div class="contact-intro">
           <p class="eyebrow eyebrow-blue">Contacto</p>
           <h2 id="titulo-contacto">Hablemos<span class="accent">.</span></h2>
-          <p>Escribinos por WhatsApp o correo para que podamos ayudarte.</p>
-          <ul class="contact-details">
-            <li><strong>WhatsApp</strong><div><a href="https://wa.me/5491163053758" target="_blank" rel="noopener noreferrer">+54 9 11 6305-3758</a><a href="https://wa.me/5491173628984" target="_blank" rel="noopener noreferrer">+54 9 11 7362-8984</a></div></li>
-            <li><strong>Correo electrónico</strong><a href="mailto:actitud@remax.com.ar">actitud@remax.com.ar</a></li>
-            <li><strong>Oficina</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=REMAX+Actitud+Loria+576+Lomas+de+Zamora" target="_blank" rel="noopener noreferrer">Loria 576, Lomas de Zamora, Buenos Aires</a></li>
-          </ul>
+          <a class="contact-primary" href="https://wa.me/5491163053758" target="_blank" rel="noopener noreferrer">
+            <span class="contact-primary-icon" aria-hidden="true"><span class="whatsapp-mark"><span></span></span></span>
+            <span><strong>Escribinos por WhatsApp</strong><span class="contact-primary-number">+54 9 11 6305-3758</span></span>
+            <span class="direction-mark" aria-hidden="true"></span>
+          </a>
         </div>
         <form class="contact-form" hidden>
           <h3>Prepará tu consulta</h3>
-          <label for="tema">¿En qué te podemos ayudar?</label>
-          <select id="tema" name="tema">
-            <option>Consulta general</option>
-            <option>Comprar</option>
-            <option>Vender o tasar</option>
-            <option>Alquilar</option>
-          </select>
-          <label for="nombre">Tu nombre</label>
-          <input id="nombre" name="nombre" autocomplete="name" required maxlength="100">
-          <label for="mensaje">Tu mensaje</label>
-          <textarea id="mensaje" name="mensaje" rows="4" required maxlength="1000"></textarea>
+          <div class="contact-form-row">
+            <div>
+              <label for="tema">Motivo de la consulta</label>
+              <select id="tema" name="tema">
+                <option>Consulta general</option>
+                <option>Comprar</option>
+                <option>Vender o tasar</option>
+                <option>Alquilar</option>
+              </select>
+            </div>
+            <div>
+              <label for="nombre">Tu nombre</label>
+              <input id="nombre" name="nombre" autocomplete="name" required maxlength="100">
+            </div>
+          </div>
+          <div>
+            <label for="mensaje">Tu mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="3" required maxlength="1000"></textarea>
+          </div>
           <button class="button button-blue" type="submit">Continuar en WhatsApp <span class="direction-mark" aria-hidden="true"></span></button>
-          <p class="form-note">El mensaje queda listo para que lo envíes desde WhatsApp.</p>
+          <p class="form-note">Revisá y enviá el mensaje desde WhatsApp.</p>
         </form>
+        <ul class="contact-details">
+          <li><strong>WhatsApp alternativo</strong><a href="https://wa.me/5491173628984" target="_blank" rel="noopener noreferrer">+54 9 11 7362-8984</a></li>
+          <li><strong>Correo electrónico</strong><a href="mailto:actitud@remax.com.ar">actitud@remax.com.ar</a></li>
+          <li><strong>Oficina</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=REMAX+Actitud+Loria+576+Lomas+de+Zamora" target="_blank" rel="noopener noreferrer">Loria 576, Lomas de Zamora, Buenos Aires</a></li>
+        </ul>
       </div>
     </section>
   </main>
