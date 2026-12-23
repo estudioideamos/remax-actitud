@@ -48,7 +48,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 const whatsappFloat = document.querySelector('.whatsapp-float');
-const dockSection = document.querySelector('.service-list, .contact-page-message');
+const dockSection = document.querySelector('.service-list, .contact-page-message, .career-process');
 if (dockSection) {
   const sectionVisibility = new IntersectionObserver(([entry]) => {
     whatsappFloat.classList.toggle('whatsapp-float--docked', entry.isIntersecting);
