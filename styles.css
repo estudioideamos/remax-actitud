@@ -470,8 +470,8 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .career-hero .hero-photo { object-position: center 51%; }
 .career-hero .hero-figure::after {
   background:
-    linear-gradient(90deg, #071023f5, #071023d9 29%, #071023a3 45%, #07102300 70%),
-    linear-gradient(0deg, #07102373, transparent 32%);
+    linear-gradient(90deg, #041337fa, #082052db 34%, #1239836b 62%, #0c2b541a 100%),
+    linear-gradient(0deg, #000e3566, transparent 45%);
 }
 .career-hero .hero-actions .button { border-radius: 3px; }
 
@@ -696,11 +696,12 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   .office-visit-photo img { aspect-ratio: 1.6; }
   .office-visit-info { flex-direction: column; align-items: flex-start; }
   .office-visit-info .button { margin-inline-end: 0; }
-  .career-hero .hero-figure { position: relative; height: clamp(170px, 48vw, 290px); }
-  .career-hero .hero-figure::after { background: linear-gradient(0deg, #07102350, transparent 55%); }
-  .career-hero .hero-photo { object-position: center 58%; }
-  .career-hero .hero-layout { min-height: 0; }
-  .career-hero .hero-content { padding-block: 30px 35px; }
+  .career-hero .hero-figure::after {
+    background: linear-gradient(0deg, #000e35f7, #09214dd9 40%, #1439674d 74%, #17395719);
+  }
+  .career-hero .hero-photo { object-position: 48% center; }
+  .career-hero .hero-layout { min-height: clamp(475px, 72svh, 590px); align-items: end; }
+  .career-hero .hero-content { padding-block: 116px 37px; }
   .career-hero h1 { font-size: clamp(3rem, 12vw, 5.5rem); }
   .career-hero .hero-actions { margin-top: 20px; }
   .career-process, .career-contact { grid-template-columns: 1fr; }

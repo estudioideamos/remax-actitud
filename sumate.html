@@ -8,7 +8,7 @@
   <title>Sumate al equipo | REMAX Actitud</title>
   <link rel="icon" type="image/png" href="assets/globo.png">
   <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="styles.css?v=25">
   <script src="main.js?v=9" defer></script>
 </head>
 <body>
@@ -33,8 +33,13 @@
     <section class="hero career-hero" aria-labelledby="titulo">
       <figure class="hero-figure">
         <picture>
-          <source media="(max-width: 680px)" srcset="assets/oficina-recepcion-movil.webp" width="680" height="500">
-          <img class="hero-photo" src="assets/oficina-recepcion.webp" alt="Recepción de REMAX Actitud, con un sillón rojo y acceso a las salas" width="1440" height="1080" fetchpriority="high">
+          <source media="(max-width: 680px)"
+                  srcset="assets/oficina-recepcion-movil.webp 680w, assets/oficina-recepcion.webp 1440w"
+                  sizes="100vw" width="680" height="500">
+          <img class="hero-photo" src="assets/oficina-recepcion.webp"
+               srcset="assets/oficina-recepcion.webp 1440w, assets/oficina-recepcion-hd.webp 2880w"
+               sizes="100vw" alt="Recepción de REMAX Actitud, con un sillón rojo y acceso a las salas"
+               width="1440" height="1080" fetchpriority="high">
         </picture>
       </figure>
       <div class="shell hero-layout">
