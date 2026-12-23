@@ -326,8 +326,18 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .contact-page-form { grid-area: auto; }
 .contact-optional { color: var(--muted); font-weight: 500; }
 .contact-page-channels .contact-primary { max-width: none; margin: 0 0 13px; }
-.contact-page-office { overflow: hidden; margin-top: 17px; border: 1px solid var(--line); border-radius: 4px; background: #fffdf7; }
-.contact-page-office h3 { font-size: 1rem; line-height: 1.2; }
+.contact-page-office { border-top: 1px solid var(--line); background: #fffdf7; }
+.contact-page-office-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding-block: clamp(20px, 3.5vw, 48px);
+}
+.contact-page-office-info h2 { font-size: clamp(1.65rem, 3.5vw, 3.5rem); letter-spacing: -.06em; }
+.contact-page-office-info p { margin-top: 7px; color: var(--muted); }
+.contact-page-office .zones-map img { height: clamp(300px, 36vw, 620px); object-fit: cover; }
 
 .detail-hero {
   background: radial-gradient(ellipse at 77% 45%, #243e76, #000e35 68%);
