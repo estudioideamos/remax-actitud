@@ -268,33 +268,96 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .contact-form .button { justify-self: start; min-height: 46px; }
 .form-note { margin-top: -3px; font-size: .74rem; color: var(--muted); }
 
+.contact-page-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  background: linear-gradient(140deg, #172e59, var(--navy) 75%);
+  color: var(--cream);
+}
 .contact-page-intro {
+  align-self: center;
+  padding: clamp(40px, 5.5vw, 92px) var(--gutter);
+  padding-inline-start: max(var(--gutter), calc((100vw - 1500px) / 2));
+}
+.contact-page-intro .eyebrow { color: #d9e4ff; }
+.contact-page-intro h1 {
+  margin-top: 14px;
+  font-size: clamp(3.5rem, 7.5vw, 8.5rem);
+  font-weight: 790;
+  letter-spacing: -.085em;
+  line-height: .93;
+}
+.contact-page-description { max-width: 37ch; margin-top: 18px; color: #e4eafb; font-size: clamp(.93rem, 1.32vw, 1.16rem); }
+.contact-page-hero :focus-visible { outline-color: var(--white); }
+.contact-page-photo { position: relative; min-height: 100%; background: #4c4139; }
+.contact-page-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+.contact-page-photo figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 27px var(--gutter) 14px 20px;
+  background: linear-gradient(transparent, #070c18d9);
+  color: var(--white);
+  text-align: right;
+  font-size: .73rem;
+}
+
+.contact-page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 5.4vw, 88px);
+  padding-block: clamp(36px, 6vw, 92px);
+}
+.contact-page-message {
+  padding: clamp(20px, 3.25vw, 52px);
+  border: 1px solid #ddd9cd;
+  border-radius: 8px;
+  background: #fffdf9;
+  box-shadow: 0 14px 48px #000e350d;
+}
+.contact-page-layout h2 { margin-bottom: 21px; font-size: clamp(1.65rem, 3.15vw, 3.15rem); letter-spacing: -.055em; text-wrap: initial; }
+.contact-page-form {
+  grid-area: auto;
+  gap: 15px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.contact-page-form input, .contact-page-form select, .contact-page-form textarea {
+  min-height: 48px;
+  padding: 10px 12px;
+  border-color: #a39e92;
+  border-radius: 4px;
+  background: #fbfaf6;
+  font-size: 1rem;
+}
+.contact-page-form :is(input, select, textarea):focus-visible { outline-width: 2px; outline-offset: 1px; }
+.contact-optional { color: var(--muted); font-weight: 500; }
+.contact-page-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.contact-page-form-actions .button { border-radius: 4px; }
+.contact-page-form-actions .form-note { max-width: 32ch; margin: 0; }
+
+.contact-page-channels { padding-top: clamp(18px, 2.6vw, 34px); border-top: 1px solid #9f9a8d; }
+.contact-page-channels .contact-primary { max-width: none; margin: 0 0 14px; padding: 14px; }
+.contact-page-channels .contact-primary-icon { width: 42px; height: 42px; }
+.contact-page-channels .contact-details li { grid-template-columns: 1fr; gap: 3px; padding-block: 13px; }
+.contact-page-channels .contact-details strong { font-size: .78rem; font-weight: 700; }
+.contact-page-channels .contact-details a { padding-block: 4px; overflow-wrap: anywhere; }
+
+.contact-page-office { border-top: 1px solid var(--line); background: #eae7dc; }
+.contact-page-office-info {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
-  gap: 18px 28px;
-  padding-block: clamp(32px, 5.3vw, 82px);
+  gap: 16px 24px;
+  padding-block: clamp(23px, 4vw, 55px);
 }
-.contact-page-intro h1 { margin-top: 13px; font-size: clamp(3rem, 7vw, 6.8rem); font-weight: 790; letter-spacing: -.08em; line-height: .98; }
-.contact-page-intro p:not(.eyebrow) { max-width: 51ch; margin-top: 12px; color: #e4eafb; font-size: clamp(.94rem, 1.3vw, 1.12rem); }
-.contact-page-intro .detail-actions { margin: 0; }
-.contact-page-layout { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); align-items: start; gap: clamp(28px, 5.8vw, 86px); padding-block: clamp(34px, 5.4vw, 80px); }
-.contact-page-layout h2 { margin-bottom: 15px; font-size: clamp(1.8rem, 3.2vw, 3rem); letter-spacing: -.06em; }
-.contact-page-form { grid-area: auto; }
-.contact-optional { color: var(--muted); font-weight: 500; }
-.contact-page-channels .contact-primary { max-width: none; margin: 0 0 13px; }
-.contact-page-office { border-top: 1px solid var(--line); background: #fffdf7; }
-.contact-page-office-info {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px 24px;
-  padding-block: clamp(20px, 3.5vw, 48px);
-}
-.contact-page-office-info h2 { font-size: clamp(1.65rem, 3.5vw, 3.5rem); letter-spacing: -.06em; }
-.contact-page-office-info p { margin-top: 7px; color: var(--muted); }
+.contact-page-office-info .eyebrow { margin-bottom: 9px; color: var(--blue-text); }
+.contact-page-office-info h2 { font-size: clamp(2rem, 4vw, 4rem); letter-spacing: -.06em; }
+.contact-page-office-info p:not(.eyebrow) { margin-top: 8px; color: var(--muted); }
+.contact-page-office-info .button { border-radius: 4px; }
 .contact-page-office .zones-map img { height: clamp(300px, 36vw, 620px); object-fit: cover; }
 
 .detail-hero {
@@ -563,7 +626,12 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   .careers-layout { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "form" "details"; gap: 20px; }
   .contact-form .button { justify-self: stretch; }
-  .contact-page-layout { grid-template-columns: 1fr; }
+  .contact-page-hero, .contact-page-layout { grid-template-columns: 1fr; }
+  .contact-page-intro { padding-block: 36px 30px; }
+  .contact-page-intro h1 { font-size: clamp(3.45rem, 12.5vw, 5.5rem); }
+  .contact-page-photo { min-height: 0; height: clamp(165px, 53vw, 290px); }
+  .contact-page-channels { margin-top: 3px; }
+  .contact-page-form-actions .button { width: 100%; }
   .whatsapp-float { width: 50px; height: 50px; }
   .hero-layout { min-height: clamp(430px, 67svh - var(--header-height), 555px); }
   .hero-content { padding-block: 46px 40px; }

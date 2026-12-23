@@ -48,12 +48,12 @@ document.addEventListener('keydown', (event) => {
 });
 
 const whatsappFloat = document.querySelector('.whatsapp-float');
-const serviceList = document.querySelector('.service-list');
-if (serviceList) {
-  const serviceVisibility = new IntersectionObserver(([entry]) => {
+const dockSection = document.querySelector('.service-list, .contact-page-message');
+if (dockSection) {
+  const sectionVisibility = new IntersectionObserver(([entry]) => {
     whatsappFloat.classList.toggle('whatsapp-float--docked', entry.isIntersecting);
   });
-  serviceVisibility.observe(serviceList);
+  sectionVisibility.observe(dockSection);
 }
 
 function setUpContactForm(form) {
