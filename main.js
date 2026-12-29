@@ -79,6 +79,20 @@ function setUpNavigation(whatsappLink) {
   });
 }
 
+function setUpStickyHeader() {
+  const root = document.documentElement;
+
+  function updateHeaderSize() {
+    const compact = root.hasAttribute('data-header-compact');
+    const scrolled = window.scrollY > (compact ? 56 : 100);
+    if (scrolled !== compact) root.toggleAttribute('data-header-compact', scrolled);
+  }
+
+  updateHeaderSize();
+  window.addEventListener('scroll', updateHeaderSize, { passive: true });
+  window.addEventListener('pageshow', updateHeaderSize);
+}
+
 function setUpFooter() {
   const compact = window.matchMedia('(max-width: 680px)');
   const groups = document.querySelectorAll('.footer-group');
@@ -165,6 +179,7 @@ function setUpContactForm(form, whatsappLink) {
 
 const whatsappLink = document.querySelector('.whatsapp-float');
 setUpNavigation(whatsappLink);
+setUpStickyHeader();
 setUpFooter();
 setUpMarquees();
 
