@@ -144,41 +144,41 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
 .nav-services-trigger::after {
   content: "";
   flex: none;
-  width: 17px;
-  height: 17px;
-  border: 1px solid currentColor;
-  border-radius: 5px;
-  background:
-    linear-gradient(currentColor, currentColor) center / 7px 1px no-repeat,
-    linear-gradient(currentColor, currentColor) center / 1px 7px no-repeat;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .18s ease;
 }
-.nav-services-trigger[aria-expanded="true"]::after { background-size: 7px 1px, 1px 0; }
+.nav-services-trigger[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
 .nav-services-trigger:hover, .nav-services-trigger[aria-expanded="true"] { color: var(--blue-text); }
 .header:has(.nav-services-trigger[aria-expanded="true"]) { z-index: 4; }
 .nav-services-panel {
   position: absolute;
   z-index: 1;
   top: 100%;
-  inset-inline: 0;
-  padding: clamp(14px, 1.55vw, 23px);
+  inset-inline-end: 0;
+  width: min(700px, 100%);
+  padding: 13px;
   border: 1px solid var(--line);
-  border-radius: 0 0 16px 16px;
+  border-radius: 0 0 12px 12px;
   background: linear-gradient(145deg, #fffdf8, #f5f0e5);
   box-shadow: 0 12px 28px #000e352f;
 }
-.nav-service-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0 0 12px; border-bottom: 1px solid var(--line); list-style: none; }
+.nav-service-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin: 0; padding: 0 0 8px; border-bottom: 1px solid var(--line); list-style: none; }
 .nav-service-card {
   display: block;
   overflow: hidden;
   border: 1px solid #c9c9bf;
-  border-radius: 10px;
+  border-radius: 7px;
   background: #fffdf8;
   color: var(--navy);
   transition: border-color .2s, box-shadow .2s;
 }
 .nav-service-card picture { display: block; overflow: hidden; background: #dad6c9; }
-.nav-service-card img { width: 100%; height: auto; max-height: 116px; aspect-ratio: 5 / 2; object-fit: cover; transition: transform .25s; }
-.nav-service-card span { display: block; padding: 8px 12px; font-size: .9rem; font-weight: 740; }
+.nav-service-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .25s; }
+.nav-service-card span { display: block; padding: 7px 10px; font-size: .85rem; font-weight: 740; }
 .nav-service-card:is(:hover, :focus-visible, [aria-current="page"]) { border-color: #5376be; box-shadow: 0 4px 10px #000e3517; }
 .nav-service-card[aria-current="page"] span { color: var(--blue-text); background: #e7edfc; box-shadow: inset 0 1px #b7c6e7; }
 .nav-service-card:hover img { transform: scale(1.04); }
@@ -966,12 +966,11 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
     text-decoration: none;
   }
   [data-menu-open] .nav-services-trigger { width: 100%; justify-content: space-between; color: var(--cream); }
-  .nav-services-trigger::after { width: 35px; height: 35px; border-color: #e0e9ff75; border-radius: 9px; background-size: 11px 2px, 2px 11px; }
-  .nav-services-trigger[aria-expanded="true"]::after { background-size: 11px 2px, 2px 0; }
+  .nav-services-trigger::after { width: 13px; height: 13px; margin-inline-end: 9px; border-width: 0 2px 2px 0; }
   .nav-services-panel { position: static; width: auto; margin: 9px 0 5px; padding: 10px; border-color: #e0e9ff46; border-radius: 12px; background: #102345; box-shadow: none; }
   .nav-service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 8px; border-color: #e0e9ff46; }
   .nav-service-card { border-color: #d3dff647; background: #172d54; color: var(--cream); }
-  .nav-service-card img { max-height: none; aspect-ratio: 3 / 2; }
+  .nav-service-card img { aspect-ratio: 3 / 2; }
   .nav-service-card span { font-size: .84rem; }
   .nav-service-card[aria-current="page"] span { color: #fff; background: #284679; box-shadow: inset 0 1px #7291c17a; }
   .nav-services-panel .nav-services-all, .nav-services-panel .nav-services-all:hover { color: var(--cream); min-height: 44px; margin-top: 3px; }
