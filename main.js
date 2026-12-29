@@ -102,6 +102,20 @@ function setUpFooter() {
   compact.addEventListener('change', updateFooter);
 }
 
+function keepDisclosuresClear() {
+  if (!('IntersectionObserver' in window)) return;
+
+  const visibleSections = new Set();
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) visibleSections.add(target);
+      else visibleSections.delete(target);
+    }
+    document.documentElement.toggleAttribute('data-disclosures-in-view', visibleSections.size > 0);
+  });
+  document.querySelectorAll('.service-faq, .footer').forEach((section) => observer.observe(section));
+}
+
 function setUpMarquees() {
   const marquees = document.querySelectorAll('[data-marquee]');
   if (!marquees.length) return;
@@ -181,6 +195,7 @@ const whatsappLink = document.querySelector('.whatsapp-float');
 setUpNavigation(whatsappLink);
 setUpStickyHeader();
 setUpFooter();
+keepDisclosuresClear();
 setUpMarquees();
 
 const contactForm = document.querySelector('.contact-form');
