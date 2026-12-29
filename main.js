@@ -8,17 +8,8 @@ function setUpNavigation(whatsappLink) {
   const pageRegions = document.querySelectorAll('body > .skip-link, body > main, body > footer');
   const mobile = window.matchMedia('(max-width: 900px)');
   const isOpen = () => menuButton.getAttribute('aria-expanded') === 'true';
-  const services = navigation.querySelector('.nav-services');
-  const servicesButton = services.querySelector('.nav-services-trigger');
-  const servicesPanel = services.querySelector('.nav-services-panel');
-
-  function setServicesOpen(open) {
-    servicesButton.setAttribute('aria-expanded', String(open));
-    servicesPanel.hidden = !open;
-  }
 
   function setMenuOpen(open) {
-    if (!open) setServicesOpen(false);
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     navigation.hidden = mobile.matches && !open;
@@ -45,15 +36,6 @@ function setUpNavigation(whatsappLink) {
 
   updateNavigation();
   mobile.addEventListener('change', updateNavigation);
-  services.querySelector('.nav-services-fallback').hidden = true;
-  servicesButton.hidden = false;
-  servicesButton.addEventListener('click', () => setServicesOpen(servicesPanel.hidden));
-  services.addEventListener('focusout', ({ relatedTarget }) => {
-    if (!mobile.matches && !services.contains(relatedTarget)) setServicesOpen(false);
-  });
-  document.addEventListener('pointerdown', ({ target }) => {
-    if (!mobile.matches && !services.contains(target)) setServicesOpen(false);
-  });
 
   menuButton.addEventListener('click', () => {
     const open = !isOpen();
@@ -79,11 +61,6 @@ function setUpNavigation(whatsappLink) {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !servicesPanel.hidden) {
-      setServicesOpen(false);
-      servicesButton.focus({ preventScroll: true });
-      return;
-    }
     if (!isOpen()) return;
 
     if (event.key === 'Escape') {
