@@ -745,8 +745,8 @@ h3 { color: var(--navy); font-size: 1.25rem; font-weight: 750; letter-spacing: -
   margin-top: 11px;
   padding: 5px 13px 5px 10px;
   border-radius: 999px;
-  background: var(--whatsapp-green);
-  color: var(--whatsapp-ink);
+  background: #087b4c;
+  color: var(--white);
   font-size: .78rem;
   font-weight: 760;
 }
