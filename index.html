@@ -117,8 +117,8 @@
   </script>
   <link rel="icon" type="image/png" href="assets/globo.png">
   <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=59">
-  <script src="main.js?v=18" type="module"></script>
+  <link rel="stylesheet" href="styles.css?v=60">
+  <script src="main.js?v=19" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -275,7 +275,7 @@
           <form class="contact-form contact-page-form" hidden>
             <input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
             <div class="contact-form-row">
-              <div>
+              <div class="form-field">
                 <label for="tema">Motivo de la consulta</label>
                 <select id="tema" name="tema">
                   <option value="">Consulta general</option>
@@ -286,14 +286,15 @@
                   <option value="equipo" data-message="Hola, me interesa sumarme al equipo de REMAX Actitud. ¿Cómo puedo postularme?">Sumarme al equipo</option>
                 </select>
               </div>
-              <div>
+              <div class="form-field">
                 <label for="nombre">Tu nombre</label>
                 <input id="nombre" name="nombre" autocomplete="name" required maxlength="100">
               </div>
             </div>
-            <div>
+            <div class="form-field">
               <label for="mensaje">Tu mensaje</label>
-              <textarea id="mensaje" name="mensaje" rows="4" required maxlength="1000"></textarea>
+              <textarea id="mensaje" name="mensaje" aria-describedby="mensaje-ayuda" rows="4" required maxlength="1000"></textarea>
+              <p class="field-hint" id="mensaje-ayuda">Contanos qué necesitás y, si aplica, en qué zona.</p>
             </div>
             <div class="contact-page-form-actions">
               <button class="button button-blue" type="submit">Continuar en WhatsApp</button>

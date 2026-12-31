@@ -49,8 +49,8 @@
   </script>
   <link rel="icon" type="image/png" href="assets/globo.png">
   <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=59">
-  <script src="main.js?v=18" type="module"></script>
+  <link rel="stylesheet" href="styles.css?v=60">
+  <script src="main.js?v=19" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -106,16 +106,16 @@
         <form class="contact-form contact-page-form" hidden>
           <input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
           <div class="contact-form-row">
-            <div>
+            <div class="form-field">
               <label for="nombre">Tu nombre</label>
               <input id="nombre" name="nombre" autocomplete="name" required maxlength="100">
             </div>
-            <div>
+            <div class="form-field">
               <label for="email">Tu correo <span class="contact-optional">(opcional)</span></label>
               <input id="email" name="email" type="email" autocomplete="email" maxlength="254">
             </div>
           </div>
-          <div>
+          <div class="form-field">
             <label for="tema">Motivo de la consulta</label>
             <select id="tema" name="tema">
               <option value="">Consulta general</option>
@@ -126,9 +126,10 @@
               <option value="equipo" data-message="Hola, me interesa sumarme al equipo de REMAX Actitud. ¿Cómo puedo postularme?">Sumarme al equipo</option>
             </select>
           </div>
-          <div>
+          <div class="form-field">
             <label for="mensaje">Tu mensaje</label>
-            <textarea id="mensaje" name="mensaje" rows="4" required maxlength="1000"></textarea>
+            <textarea id="mensaje" name="mensaje" aria-describedby="mensaje-ayuda" rows="4" required maxlength="1000"></textarea>
+            <p class="field-hint" id="mensaje-ayuda">Contanos qué necesitás y, si aplica, en qué zona.</p>
           </div>
           <div class="contact-page-form-actions">
             <button class="button button-blue" type="submit">Continuar en WhatsApp</button>
@@ -146,7 +147,12 @@
         </a>
         <ul class="contact-details">
           <li><strong>WhatsApp alternativo</strong><a href="https://wa.me/5491173628984" target="_blank" rel="noopener noreferrer">+54 9 11 7362-8984</a></li>
-          <li><strong>Correo electrónico</strong><a href="mailto:actitud@remax.com.ar">actitud@remax.com.ar</a></li>
+          <li><strong>Correo electrónico</strong><a id="correo-oficina" href="mailto:actitud@remax.com.ar">actitud@remax.com.ar</a>
+            <div class="contact-copy">
+              <button type="button" data-copy="correo-oficina" hidden>Copiar correo</button>
+              <span role="status"></span>
+            </div>
+          </li>
         </ul>
       </aside>
     </div>
@@ -165,7 +171,11 @@
         <div>
           <p class="eyebrow">Nuestra oficina</p>
           <h2 id="oficina-titulo">Lomas de Zamora</h2>
-          <address>Loria 576, Buenos Aires</address>
+          <address id="direccion-oficina">Loria 576, Lomas de Zamora, Buenos Aires</address>
+          <div class="contact-copy">
+            <button type="button" data-copy="direccion-oficina" hidden>Copiar dirección</button>
+            <span role="status"></span>
+          </div>
         </div>
         <a class="button button-blue" href="https://www.google.com/maps?cid=2820389112921853780" target="_blank" rel="noopener noreferrer"><svg class="actitud-icon" aria-hidden="true" focusable="false" width="32" height="32"><use href="assets/iconos-actitud.svg#mapa"></use></svg><span>Cómo llegar</span></a>
       </div>

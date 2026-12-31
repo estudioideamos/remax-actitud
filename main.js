@@ -102,7 +102,7 @@ function setUpFooter() {
   compact.addEventListener('change', updateFooter);
 }
 
-function keepDisclosuresClear() {
+function keepControlsClear() {
   if (!('IntersectionObserver' in window)) return;
 
   const visibleSections = new Set();
@@ -113,7 +113,8 @@ function keepDisclosuresClear() {
     }
     document.documentElement.toggleAttribute('data-disclosures-in-view', visibleSections.size > 0);
   });
-  document.querySelectorAll('.service-faq, .footer').forEach((section) => observer.observe(section));
+  document.querySelectorAll('.service-faq, .footer, .office-gallery, .zones-search, .contact-page-layout, .services')
+    .forEach((section) => observer.observe(section));
 }
 
 function setUpMarquees() {
@@ -147,12 +148,153 @@ function setUpMarquees() {
   });
 }
 
+function setUpOfficeGallery(gallery) {
+  const track = gallery.querySelector('.office-gallery-grid');
+  const slides = [...track.querySelectorAll('figure')];
+  const controls = gallery.querySelector('.office-gallery-controls');
+  const [previous, next] = controls.querySelectorAll('button');
+  const status = controls.querySelector('[role="status"]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+
+  function updateControls() {
+    current = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+    previous.setAttribute('aria-disabled', String(current === 0));
+    next.setAttribute('aria-disabled', String(current === slides.length - 1));
+    const caption = slides[current].querySelector('figcaption').textContent;
+    const label = `${caption} · ${current + 1} de ${slides.length}`;
+    if (status.textContent !== label) status.textContent = label;
+  }
+
+  function moveBy(offset) {
+    const index = Math.max(0, Math.min(slides.length - 1, current + offset));
+    track.scrollTo({ left: index * track.clientWidth, behavior: motion.matches ? 'instant' : 'smooth' });
+  }
+
+  track.tabIndex = 0;
+  track.setAttribute('role', 'region');
+  track.setAttribute('aria-label', 'Fotos de la oficina');
+  gallery.dataset.carousel = '';
+  controls.hidden = false;
+  updateControls();
+  track.addEventListener('scroll', updateControls, { passive: true });
+  previous.addEventListener('click', () => moveBy(-1));
+  next.addEventListener('click', () => moveBy(1));
+  track.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    moveBy(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+}
+
+function setUpZoneTabs(tabList) {
+  const tabs = [...tabList.querySelectorAll('button')];
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+  let selected = 0;
+
+  function select(index) {
+    for (const [position, tab] of tabs.entries()) {
+      const active = position === index;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[position].hidden = !active;
+    }
+    panels[index].dataset.direction = index < selected ? 'back' : 'forward';
+    selected = index;
+  }
+
+  tabList.setAttribute('role', 'tablist');
+  tabList.nextElementSibling.dataset.tabPanels = '';
+  for (const [index, tab] of tabs.entries()) {
+    tab.setAttribute('role', 'tab');
+    panels[index].setAttribute('role', 'tabpanel');
+    panels[index].setAttribute('aria-labelledby', tab.id);
+    panels[index].tabIndex = 0;
+    tab.addEventListener('click', () => select(index));
+    tab.addEventListener('keydown', (event) => {
+      const destinations = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      };
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      select(destinations[event.key]);
+      tabs[selected].focus();
+    });
+  }
+  select(0);
+  tabList.hidden = false;
+}
+
+function setUpCopyButtons() {
+  if (!navigator.clipboard?.writeText) return;
+
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    const source = document.getElementById(button.dataset.copy);
+    const status = button.parentElement.querySelector('[role="status"]');
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(source.textContent.trim());
+        status.textContent = 'Copiado';
+      } catch {
+        status.textContent = 'Seleccioná el texto para copiarlo.';
+      }
+    });
+  });
+}
+
+function setUpSaleGuide(guide) {
+  const photo = guide.querySelector('.service-guide-photo');
+  const step = photo.parentElement;
+  const layout = guide.firstElementChild;
+  const desktop = window.matchMedia('(min-width: 901px)');
+  const update = () => (desktop.matches ? layout : step).append(photo);
+  update();
+  desktop.addEventListener('change', update);
+}
+
+function setUpFieldErrors(form) {
+  const messages = {
+    nombre: 'Ingresá tu nombre.',
+    email: 'Ingresá un correo electrónico válido.',
+    mensaje: 'Escribí tu mensaje.',
+  };
+
+  for (const field of form.querySelectorAll('.form-field :is(input, textarea)')) {
+    const error = document.createElement('p');
+    const description = field.getAttribute('aria-describedby');
+    error.className = 'field-error';
+    error.id = `${field.id}-error`;
+    error.hidden = true;
+    field.after(error);
+
+    const updateError = () => {
+      const valid = field.validity.valid;
+      error.hidden = valid;
+      error.textContent = valid ? '' : messages[field.name];
+      if (valid) field.removeAttribute('aria-invalid');
+      else field.setAttribute('aria-invalid', 'true');
+      const references = [description, valid ? '' : error.id].filter(Boolean).join(' ');
+      if (references) field.setAttribute('aria-describedby', references);
+      else field.removeAttribute('aria-describedby');
+    };
+    field.addEventListener('invalid', updateError);
+    field.addEventListener('input', () => {
+      if (!error.hidden) updateError();
+    });
+  }
+}
+
 function setUpContactForm(form, whatsappLink) {
   const { tema: topic, nombre, mensaje, email, website } = form.elements;
   const contactLink = document.querySelector('.contact-primary');
   const whatsappUrl = contactLink.href;
   const submit = form.querySelector('button[type="submit"]');
   const requestedTopic = new URLSearchParams(window.location.search).get('consulta');
+  setUpFieldErrors(form);
 
   function updateWhatsAppLinks() {
     const url = new URL(whatsappUrl);
@@ -195,8 +337,16 @@ const whatsappLink = document.querySelector('.whatsapp-float');
 setUpNavigation(whatsappLink);
 setUpStickyHeader();
 setUpFooter();
-keepDisclosuresClear();
+keepControlsClear();
 setUpMarquees();
+setUpCopyButtons();
+
+const gallery = document.querySelector('.office-gallery-controls')?.closest('.office-gallery');
+if (gallery) setUpOfficeGallery(gallery);
+const zoneTabs = document.querySelector('.zone-tabs');
+if (zoneTabs) setUpZoneTabs(zoneTabs);
+const saleGuide = document.querySelector('.sale-page .service-guide');
+if (saleGuide) setUpSaleGuide(saleGuide);
 
 const contactForm = document.querySelector('.contact-form');
 if (contactForm) setUpContactForm(contactForm, whatsappLink);

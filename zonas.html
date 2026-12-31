@@ -49,8 +49,8 @@
   </script>
   <link rel="icon" type="image/png" href="assets/globo.png">
   <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=59">
-  <script src="main.js?v=18" type="module"></script>
+  <link rel="stylesheet" href="styles.css?v=60">
+  <script src="main.js?v=19" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -103,8 +103,12 @@
 
     <section class="shell zones-section zones-search" id="zonas-de-busqueda" aria-labelledby="elegi-zona">
       <h2 id="elegi-zona">¿Dónde te gustaría vivir?</h2>
+      <div class="zone-tabs" aria-label="Áreas de búsqueda" hidden>
+        <button type="button" id="tab-zona-sur" aria-controls="zona-sur">Zona Sur</button>
+        <button type="button" id="tab-caba" aria-controls="zona-caba">CABA</button>
+      </div>
       <div class="zones-cards">
-        <article class="zone-card">
+        <article class="zone-card" id="zona-sur">
           <picture class="zone-card-photo">
             <source type="image/avif" srcset="assets/portada-comprar-movil.avif 840w, assets/portada-comprar.avif 1536w" sizes="(max-width: 680px) 92vw, 46vw">
             <img src="assets/portada-comprar-movil.webp" srcset="assets/portada-comprar-movil.webp 840w, assets/portada-comprar.webp 1536w"
@@ -116,7 +120,7 @@
             <a class="button button-blue" href="https://wa.me/5491163053758?text=Hola%2C%20busco%20una%20propiedad%20en%20Zona%20Sur.%20%C2%BFMe%20pueden%20orientar%20sobre%20la%20disponibilidad%3F" target="_blank" rel="noopener noreferrer">Consultar por Zona Sur</a>
           </div>
         </article>
-        <article class="zone-card">
+        <article class="zone-card" id="zona-caba">
           <picture class="zone-card-photo">
             <source type="image/avif" srcset="assets/portada-alquilar-movil.avif 840w, assets/portada-alquilar.avif 1536w" sizes="(max-width: 680px) 92vw, 46vw">
             <img src="assets/portada-alquilar-movil.webp" srcset="assets/portada-alquilar-movil.webp 840w, assets/portada-alquilar.webp 1536w"

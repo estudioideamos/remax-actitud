@@ -77,8 +77,8 @@
   </script>
   <link rel="icon" type="image/png" href="assets/globo.png">
   <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=59">
-  <script src="main.js?v=18" type="module"></script>
+  <link rel="stylesheet" href="styles.css?v=60">
+  <script src="main.js?v=19" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -147,7 +147,15 @@
         </div>
         <a class="button button-blue" href="contacto.html#oficina"><svg class="actitud-icon" aria-hidden="true" focusable="false" width="32" height="32"><use href="assets/iconos-actitud.svg#mapa"></use></svg><span>Ver el mapa</span></a>
       </div>
-      <div class="office-gallery-grid">
+      <div class="office-gallery-grid" id="fotos-oficina">
+        <figure>
+          <picture>
+            <source media="(max-width: 680px)" type="image/avif" srcset="assets/oficina-fachada-movil.avif">
+            <source type="image/avif" srcset="assets/oficina-fachada.avif">
+            <img src="assets/oficina-fachada.webp" alt="Fachada de REMAX Actitud en la calle Loria" width="1440" height="720" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Fachada</figcaption>
+        </figure>
         <figure>
           <picture>
             <source type="image/avif" srcset="assets/oficina-recepcion.avif" width="1440" height="1080">
@@ -162,6 +170,11 @@
           </picture>
           <figcaption>Sala de reuniones</figcaption>
         </figure>
+      </div>
+      <div class="shell office-gallery-controls" hidden>
+        <button type="button" aria-controls="fotos-oficina">Anterior</button>
+        <span role="status"></span>
+        <button type="button" aria-controls="fotos-oficina">Siguiente</button>
       </div>
     </section>
   </main>
